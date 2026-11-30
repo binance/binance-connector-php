@@ -12,13 +12,17 @@
 
 ## Tokenized
 
+[/sapi/v1/bstocks/corp-action/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#bstocks-corporate-action-records) - bstocksCorporateActionRecords - [BstocksCorporateActionRecordsExample.php:17](/examples/stocks/tokenized/BstocksCorporateActionRecordsExample.php#L17)
+
+[/sapi/v1/equity/corp-action/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#corporate-action-records) - corporateActionRecords - [CorporateActionRecordsExample.php:17](/examples/stocks/tokenized/CorporateActionRecordsExample.php#L17)
+
 [/sapi/v1/equity/tokenized/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-convert-history) - tokenizedConvertHistory - [TokenizedConvertHistoryExample.php:18](/examples/stocks/tokenized/TokenizedConvertHistoryExample.php#L18)
 
 [/sapi/v1/equity/tokenized/convert-status](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-convert-status) - tokenizedConvertStatus - [TokenizedConvertStatusExample.php:17](/examples/stocks/tokenized/TokenizedConvertStatusExample.php#L17)
 
-[/sapi/v1/equity/tokenized/mint](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-mint) - tokenizedMint - [TokenizedMintExample.php:17](/examples/stocks/tokenized/TokenizedMintExample.php#L17)
+[/sapi/v1/equity/tokenized/mint](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-mint) - tokenizedMint - [TokenizedMintExample.php:19](/examples/stocks/tokenized/TokenizedMintExample.php#L19)
 
-[/sapi/v1/equity/tokenized/redeem](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-redeem) - tokenizedRedeem - [TokenizedRedeemExample.php:17](/examples/stocks/tokenized/TokenizedRedeemExample.php#L17)
+[/sapi/v1/equity/tokenized/redeem](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#tokenized-redeem) - tokenizedRedeem - [TokenizedRedeemExample.php:19](/examples/stocks/tokenized/TokenizedRedeemExample.php#L19)
 
 ## Trade
 
@@ -34,7 +38,7 @@
 
 [/sapi/v1/equity/trade/history](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/trade#equity-trade-history) - equityTradeHistory - [EquityTradeHistoryExample.php:22](/examples/stocks/trade/EquityTradeHistoryExample.php#L22)
 
-[/sapi/v1/equity/order/place](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/trade#place-equity-order) - placeEquityOrder - [PlaceEquityOrderExample.php:31](/examples/stocks/trade/PlaceEquityOrderExample.php#L31)
+[/sapi/v1/equity/order/place](https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/trade#place-equity-order) - placeEquityOrder - [PlaceEquityOrderExample.php:33](/examples/stocks/trade/PlaceEquityOrderExample.php#L33)
 
 ## UserDataStreams
 

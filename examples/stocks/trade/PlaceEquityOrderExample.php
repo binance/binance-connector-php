@@ -6,6 +6,7 @@ use Binance\Client\Stocks\Api\StocksRestApi;
 use Binance\Client\Stocks\Model\OrderType;
 use Binance\Client\Stocks\Model\Side;
 use Binance\Client\Stocks\Model\TimeInForce;
+use Binance\Client\Stocks\Model\TokenizedAssetSettleWalletType;
 use Binance\Client\Stocks\Model\TradingSession;
 use Binance\Client\Stocks\Model\WalletType;
 use Binance\Client\Stocks\StocksRestApiUtil;
@@ -27,8 +28,9 @@ function placeEquityOrderExample()
     $walletType = WalletType::CARD;
     $clientOrderId = 'web_2c9c92b74f1e4a7c8f3b9e1a2d3c4b5a';
     $tokenize = true;
+    $tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType::MAIN;
     $recvWindow = 5000;
-    $response = $api->placeEquityOrder($symbol, $side, $orderType, $quoteAsset, $price, $quantity, $notional, $timeInForce, $tradingSession, $walletType, $clientOrderId, $tokenize, $recvWindow);
+    $response = $api->placeEquityOrder($symbol, $side, $orderType, $quoteAsset, $price, $quantity, $notional, $timeInForce, $tradingSession, $walletType, $clientOrderId, $tokenize, $tokenizedAssetSettleWalletType, $recvWindow);
     print_r($response);
 }
 

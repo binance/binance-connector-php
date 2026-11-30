@@ -84,6 +84,7 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
         'pegPriceType' => '\Binance\Client\Spot\Model\PegPriceType',
         'pegOffsetValue' => 'int',
         'pegOffsetType' => '\Binance\Client\Spot\Model\PegOffsetType',
+        'quoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -121,6 +122,7 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
         'pegPriceType' => null,
         'pegOffsetValue' => null,
         'pegOffsetType' => null,
+        'quoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -154,6 +156,7 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
         'pegPriceType' => false,
         'pegOffsetValue' => false,
         'pegOffsetType' => false,
+        'quoteNotionalLimit' => false,
         'recvWindow' => false,
     ];
 
@@ -195,6 +198,7 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
         'pegPriceType' => 'pegPriceType',
         'pegOffsetValue' => 'pegOffsetValue',
         'pegOffsetType' => 'pegOffsetType',
+        'quoteNotionalLimit' => 'quoteNotionalLimit',
         'recvWindow' => 'recvWindow',
     ];
 
@@ -228,6 +232,7 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
         'pegPriceType' => 'setPegPriceType',
         'pegOffsetValue' => 'setPegOffsetValue',
         'pegOffsetType' => 'setPegOffsetType',
+        'quoteNotionalLimit' => 'setQuoteNotionalLimit',
         'recvWindow' => 'setRecvWindow',
     ];
 
@@ -261,6 +266,7 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
         'pegPriceType' => 'getPegPriceType',
         'pegOffsetValue' => 'getPegOffsetValue',
         'pegOffsetType' => 'getPegOffsetType',
+        'quoteNotionalLimit' => 'getQuoteNotionalLimit',
         'recvWindow' => 'getRecvWindow',
     ];
 
@@ -303,6 +309,7 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
         $this->setIfExists('pegPriceType', $data ?? [], null);
         $this->setIfExists('pegOffsetValue', $data ?? [], null);
         $this->setIfExists('pegOffsetType', $data ?? [], null);
+        $this->setIfExists('quoteNotionalLimit', $data ?? [], null);
         $this->setIfExists('recvWindow', $data ?? [], null);
     }
 
@@ -1096,6 +1103,33 @@ class OrderCancelReplaceRequest implements ModelInterface, \ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable pegOffsetType cannot be null');
         }
         $this->container['pegOffsetType'] = $pegOffsetType;
+
+        return $this;
+    }
+
+    /**
+     * Gets quoteNotionalLimit.
+     *
+     * @return null|float
+     */
+    public function getQuoteNotionalLimit()
+    {
+        return $this->container['quoteNotionalLimit'];
+    }
+
+    /**
+     * Sets quoteNotionalLimit.
+     *
+     * @param null|float $quoteNotionalLimit For replacement orders on the BUY side only. Maximum quote-asset notional the replacement order may consume. See Quote Notional Limit.
+     *
+     * @return self
+     */
+    public function setQuoteNotionalLimit($quoteNotionalLimit)
+    {
+        if (is_null($quoteNotionalLimit)) {
+            throw new \InvalidArgumentException('non-nullable quoteNotionalLimit cannot be null');
+        }
+        $this->container['quoteNotionalLimit'] = $quoteNotionalLimit;
 
         return $this;
     }

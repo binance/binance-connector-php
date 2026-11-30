@@ -1,5 +1,21 @@
 # Changelog
 
+## 9.0.0 - 2026-11-30
+
+**Derivatives Trading Options**
+
+### Added (1)
+
+#### WebSocket Streams
+
+- `openInterest()` (`<underlying>@optionOpenInterest@<expirationDate>` stream)
+
+### Removed (1)
+
+#### WebSocket Streams
+
+- `openInterest()` (`<underlying>@openInterest@<expirationDate>` stream)
+
 ## 8.0.0 - 2026-10-28
 
 **Derivatives Trading Options**

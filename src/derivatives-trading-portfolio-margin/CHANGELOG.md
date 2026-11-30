@@ -1,5 +1,54 @@
 # Changelog
 
+## 9.0.0 - 2026-11-30
+
+**Derivatives Trading Portfolio Margin**
+
+### Added (12)
+
+#### REST API
+
+- `cancelAllCmAlgoOpenOrders()` (`DELETE /papi/v1/cm/algo/allOpenOrders`)
+- `cancelCmAlgoOrder()` (`DELETE /papi/v1/cm/algo/order`)
+- `getCmFuturesOrderDownloadLinkById()` (`GET /papi/v1/cm/order/asyn/id`)
+- `getCmFuturesTradeDownloadLinkById()` (`GET /papi/v1/cm/trade/asyn/id`)
+- `getCmFuturesTransactionDownloadLinkById()` (`GET /papi/v1/cm/income/asyn/id`)
+- `getDownloadIdForCmFuturesOrderHistory()` (`GET /papi/v1/cm/order/asyn`)
+- `getDownloadIdForCmFuturesTradeHistory()` (`GET /papi/v1/cm/trade/asyn`)
+- `getDownloadIdForCmFuturesTransactionHistory()` (`GET /papi/v1/cm/income/asyn`)
+- `newCmAlgoOrder()` (`POST /papi/v1/cm/algo/order`)
+- `queryAllCurrentCmOpenAlgoOrders()` (`GET /papi/v1/cm/algo/openAlgoOrders`)
+- `queryCmAlgoOrderHistory()` (`GET /papi/v1/cm/algo/allAlgoOrders`)
+- `queryCurrentCmOpenAlgoOrder()` (`GET /papi/v1/cm/algo/algoOrder`)
+
+### Changed (14)
+
+#### REST API
+
+- Added response schema `queryCurrentCmOpenAlgoOrderResponse`
+- Added response schema `getDownloadIdForCmFuturesOrderHistoryResponse`
+- Added response schema `newCmAlgoOrderResponse`
+- Added response schema `cancelAllCmAlgoOpenOrdersResponse`
+- Added response schema `getDownloadIdForCmFuturesTransactionHistoryResponse`
+- Added response schema `getCmFuturesTradeDownloadLinkByIdResponse`
+- Added response schema `getDownloadIdForCmFuturesTradeHistoryResponse`
+- Added response schema `queryCmAlgoOrderHistoryResponse`
+- Added response schema `getCmFuturesTransactionDownloadLinkByIdResponse`
+- Added response schema `getCmFuturesOrderDownloadLinkByIdResponse`
+- Added response schema `queryAllCurrentCmOpenAlgoOrdersResponse`
+- Added response schema `cancelCmAlgoOrderResponse`
+
+#### WebSocket Streams
+
+- Added response field `o`
+  - affected events:
+    - `UserDataStreamEventsResponse`
+    - `openOrderLoss`
+- Removed response field `O`
+  - affected events:
+    - `UserDataStreamEventsResponse`
+    - `openOrderLoss`
+
 ## 8.0.0 - 2026-10-28
 
 **Derivatives Trading Portfolio Margin**

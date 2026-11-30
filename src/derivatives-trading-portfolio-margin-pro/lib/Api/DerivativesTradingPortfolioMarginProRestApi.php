@@ -18,6 +18,7 @@ use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMargin
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginProAccountBalanceResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginProAccountInfoResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginProSpanAccountInfoResponse;
+use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginTieredCollateralRatesResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetTransferableEarnAssetBalanceForPortfolioMarginResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\PortfolioMarginCollateralRateResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\PortfolioMarginProBankruptcyLoanRepayRequest;
@@ -423,6 +424,21 @@ class DerivativesTradingPortfolioMarginProRestApi
     public function getPortfolioMarginAssetLeverage(): ApiResponse
     {
         return $this->marketDataApi->getPortfolioMarginAssetLeverage();
+    }
+
+    /**
+     * Operation getPortfolioMarginTieredCollateralRates.
+     *
+     * Get Portfolio Margin Tiered Collateral Rates (MARKET_DATA)
+     *
+     * @return ApiResponse<GetPortfolioMarginTieredCollateralRatesResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getPortfolioMarginTieredCollateralRates(): ApiResponse
+    {
+        return $this->marketDataApi->getPortfolioMarginTieredCollateralRates();
     }
 
     /**

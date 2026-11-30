@@ -78,6 +78,7 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
         'pegPriceType' => '\Binance\Client\Spot\Model\PegPriceType',
         'pegOffsetValue' => 'int',
         'pegOffsetType' => '\Binance\Client\Spot\Model\PegOffsetType',
+        'quoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -109,6 +110,7 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
         'pegPriceType' => null,
         'pegOffsetValue' => null,
         'pegOffsetType' => null,
+        'quoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -136,6 +138,7 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
         'pegPriceType' => false,
         'pegOffsetValue' => false,
         'pegOffsetType' => false,
+        'quoteNotionalLimit' => false,
         'recvWindow' => false,
     ];
 
@@ -171,6 +174,7 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
         'pegPriceType' => 'pegPriceType',
         'pegOffsetValue' => 'pegOffsetValue',
         'pegOffsetType' => 'pegOffsetType',
+        'quoteNotionalLimit' => 'quoteNotionalLimit',
         'recvWindow' => 'recvWindow',
     ];
 
@@ -198,6 +202,7 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
         'pegPriceType' => 'setPegPriceType',
         'pegOffsetValue' => 'setPegOffsetValue',
         'pegOffsetType' => 'setPegOffsetType',
+        'quoteNotionalLimit' => 'setQuoteNotionalLimit',
         'recvWindow' => 'setRecvWindow',
     ];
 
@@ -225,6 +230,7 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
         'pegPriceType' => 'getPegPriceType',
         'pegOffsetValue' => 'getPegOffsetValue',
         'pegOffsetType' => 'getPegOffsetType',
+        'quoteNotionalLimit' => 'getQuoteNotionalLimit',
         'recvWindow' => 'getRecvWindow',
     ];
 
@@ -261,6 +267,7 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
         $this->setIfExists('pegPriceType', $data ?? [], null);
         $this->setIfExists('pegOffsetValue', $data ?? [], null);
         $this->setIfExists('pegOffsetType', $data ?? [], null);
+        $this->setIfExists('quoteNotionalLimit', $data ?? [], null);
         $this->setIfExists('recvWindow', $data ?? [], null);
     }
 
@@ -907,6 +914,33 @@ class NewOrderRequest implements ModelInterface, \ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable pegOffsetType cannot be null');
         }
         $this->container['pegOffsetType'] = $pegOffsetType;
+
+        return $this;
+    }
+
+    /**
+     * Gets quoteNotionalLimit.
+     *
+     * @return null|float
+     */
+    public function getQuoteNotionalLimit()
+    {
+        return $this->container['quoteNotionalLimit'];
+    }
+
+    /**
+     * Sets quoteNotionalLimit.
+     *
+     * @param null|float $quoteNotionalLimit For orders on the BUY side only. Maximum quote-asset notional the order may consume. See Quote Notional Limit.
+     *
+     * @return self
+     */
+    public function setQuoteNotionalLimit($quoteNotionalLimit)
+    {
+        if (is_null($quoteNotionalLimit)) {
+            throw new \InvalidArgumentException('non-nullable quoteNotionalLimit cannot be null');
+        }
+        $this->container['quoteNotionalLimit'] = $quoteNotionalLimit;
 
         return $this;
     }

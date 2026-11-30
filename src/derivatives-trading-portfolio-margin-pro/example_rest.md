@@ -44,6 +44,8 @@
 
 [/sapi/v1/portfolio/margin-asset-leverage](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/market-data#get-portfolio-margin-asset-leverage) - getPortfolioMarginAssetLeverage - [GetPortfolioMarginAssetLeverageExample.php:13](/examples/derivatives-trading-portfolio-margin-pro/marketdata/GetPortfolioMarginAssetLeverageExample.php#L13)
 
+[/sapi/v2/portfolio/retail/collateralRate](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/market-data#get-portfolio-margin-tiered-collateral-rates) - getPortfolioMarginTieredCollateralRates - [GetPortfolioMarginTieredCollateralRatesExample.php:12](/examples/derivatives-trading-portfolio-margin-pro/marketdata/GetPortfolioMarginTieredCollateralRatesExample.php#L12)
+
 [/sapi/v1/portfolio/collateralRate](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/market-data#portfolio-margin-collateral-rate) - portfolioMarginCollateralRate - [PortfolioMarginCollateralRateExample.php:12](/examples/derivatives-trading-portfolio-margin-pro/marketdata/PortfolioMarginCollateralRateExample.php#L12)
 
 [/sapi/v2/portfolio/collateralRate](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin-pro/api/rest-api/market-data#portfolio-margin-pro-tiered-collateral-rate) - portfolioMarginProTieredCollateralRate - [PortfolioMarginProTieredCollateralRateExample.php:14](/examples/derivatives-trading-portfolio-margin-pro/marketdata/PortfolioMarginProTieredCollateralRateExample.php#L14)

@@ -30,6 +30,7 @@ namespace Binance\Client\Stocks\Test\Api;
 
 use Binance\Client\Stocks\Api\TokenizedApi;
 use Binance\Client\Stocks\Model\ConvertType;
+use Binance\Client\Stocks\Model\TokenizedAssetSettleWalletType;
 use Binance\Common\Configuration\ClientConfiguration;
 use Binance\Common\Configuration\SignatureConfiguration;
 use Binance\Common\HttpClient;
@@ -143,14 +144,15 @@ class TokenizedApiTest extends TestCase
         $underlyingAsset = 'AAPL';
         $underlyingAssetAmount = '1';
         $clientOrderId = 'mint-client-id-32chars-0000000001';
+        $tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType::MAIN;
         $recvWindow = 5000;
-        $response = $this->getApiMock($request)->tokenizedMint($underlyingAsset, $underlyingAssetAmount, $clientOrderId, $recvWindow);
+        $response = $this->getApiMock($request)->tokenizedMint($underlyingAsset, $underlyingAssetAmount, $clientOrderId, $tokenizedAssetSettleWalletType, $recvWindow);
 
         parse_str($request->getUri(), $queryMap);
 
         self::assertEquals(200, $response->getStatusCode());
         self::assertEquals('/sapi/v1/equity/tokenized/mint', $request->getUri()->getPath());
-        self::assertEquals('7e80917dfee6898a9225b909987ff0079d5fd0d1c88036c0786f2958b342c614', $queryMap['signature']);
+        self::assertEquals('66ea4cd2752494eb115aba68b146b7172db1b437e79860e423def135299e001a', $queryMap['signature']);
     }
 
     /**
@@ -163,13 +165,14 @@ class TokenizedApiTest extends TestCase
         $tokenizedAsset = 'AAPLB';
         $tokenizedAssetAmount = '1';
         $clientOrderId = 'redeem-client-id-32chars-000000001';
+        $tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType::MAIN;
         $recvWindow = 5000;
-        $response = $this->getApiMock($request)->tokenizedRedeem($tokenizedAsset, $tokenizedAssetAmount, $clientOrderId, $recvWindow);
+        $response = $this->getApiMock($request)->tokenizedRedeem($tokenizedAsset, $tokenizedAssetAmount, $clientOrderId, $tokenizedAssetSettleWalletType, $recvWindow);
 
         parse_str($request->getUri(), $queryMap);
 
         self::assertEquals(200, $response->getStatusCode());
         self::assertEquals('/sapi/v1/equity/tokenized/redeem', $request->getUri()->getPath());
-        self::assertEquals('8612da2a219eac0c8a6b00ff1e895126be4c73f5d35d698bf2e1de474d9205e3', $queryMap['signature']);
+        self::assertEquals('579327a18bc6dadc869b4ccafc24204c99668dbb5963934d95c79a1634a99413', $queryMap['signature']);
     }
 }

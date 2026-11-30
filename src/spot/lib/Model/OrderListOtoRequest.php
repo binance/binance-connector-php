@@ -90,6 +90,8 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => '\Binance\Client\Spot\Model\PendingPegPriceType',
         'pendingPegOffsetType' => '\Binance\Client\Spot\Model\PendingPegOffsetType',
         'pendingPegOffsetValue' => 'int',
+        'workingQuoteNotionalLimit' => 'float',
+        'pendingQuoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -133,6 +135,8 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => null,
         'pendingPegOffsetType' => null,
         'pendingPegOffsetValue' => null,
+        'workingQuoteNotionalLimit' => 'float',
+        'pendingQuoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -172,6 +176,8 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => false,
         'pendingPegOffsetType' => false,
         'pendingPegOffsetValue' => false,
+        'workingQuoteNotionalLimit' => false,
+        'pendingQuoteNotionalLimit' => false,
         'recvWindow' => false,
     ];
 
@@ -219,6 +225,8 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => 'pendingPegPriceType',
         'pendingPegOffsetType' => 'pendingPegOffsetType',
         'pendingPegOffsetValue' => 'pendingPegOffsetValue',
+        'workingQuoteNotionalLimit' => 'workingQuoteNotionalLimit',
+        'pendingQuoteNotionalLimit' => 'pendingQuoteNotionalLimit',
         'recvWindow' => 'recvWindow',
     ];
 
@@ -258,6 +266,8 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => 'setPendingPegPriceType',
         'pendingPegOffsetType' => 'setPendingPegOffsetType',
         'pendingPegOffsetValue' => 'setPendingPegOffsetValue',
+        'workingQuoteNotionalLimit' => 'setWorkingQuoteNotionalLimit',
+        'pendingQuoteNotionalLimit' => 'setPendingQuoteNotionalLimit',
         'recvWindow' => 'setRecvWindow',
     ];
 
@@ -297,6 +307,8 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => 'getPendingPegPriceType',
         'pendingPegOffsetType' => 'getPendingPegOffsetType',
         'pendingPegOffsetValue' => 'getPendingPegOffsetValue',
+        'workingQuoteNotionalLimit' => 'getWorkingQuoteNotionalLimit',
+        'pendingQuoteNotionalLimit' => 'getPendingQuoteNotionalLimit',
         'recvWindow' => 'getRecvWindow',
     ];
 
@@ -345,6 +357,8 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         $this->setIfExists('pendingPegPriceType', $data ?? [], null);
         $this->setIfExists('pendingPegOffsetType', $data ?? [], null);
         $this->setIfExists('pendingPegOffsetValue', $data ?? [], null);
+        $this->setIfExists('workingQuoteNotionalLimit', $data ?? [], null);
+        $this->setIfExists('pendingQuoteNotionalLimit', $data ?? [], null);
         $this->setIfExists('recvWindow', $data ?? [], null);
     }
 
@@ -1309,6 +1323,60 @@ class OrderListOtoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable pendingPegOffsetValue cannot be null');
         }
         $this->container['pendingPegOffsetValue'] = $pendingPegOffsetValue;
+
+        return $this;
+    }
+
+    /**
+     * Gets workingQuoteNotionalLimit.
+     *
+     * @return null|float
+     */
+    public function getWorkingQuoteNotionalLimit()
+    {
+        return $this->container['workingQuoteNotionalLimit'];
+    }
+
+    /**
+     * Sets workingQuoteNotionalLimit.
+     *
+     * @param null|float $workingQuoteNotionalLimit Quote notional limit for the working order (only for orders on the BUY side). See Quote Notional Limit.
+     *
+     * @return self
+     */
+    public function setWorkingQuoteNotionalLimit($workingQuoteNotionalLimit)
+    {
+        if (is_null($workingQuoteNotionalLimit)) {
+            throw new \InvalidArgumentException('non-nullable workingQuoteNotionalLimit cannot be null');
+        }
+        $this->container['workingQuoteNotionalLimit'] = $workingQuoteNotionalLimit;
+
+        return $this;
+    }
+
+    /**
+     * Gets pendingQuoteNotionalLimit.
+     *
+     * @return null|float
+     */
+    public function getPendingQuoteNotionalLimit()
+    {
+        return $this->container['pendingQuoteNotionalLimit'];
+    }
+
+    /**
+     * Sets pendingQuoteNotionalLimit.
+     *
+     * @param null|float $pendingQuoteNotionalLimit Quote notional limit for the pending order (only for orders on the BUY side). See Quote Notional Limit.
+     *
+     * @return self
+     */
+    public function setPendingQuoteNotionalLimit($pendingQuoteNotionalLimit)
+    {
+        if (is_null($pendingQuoteNotionalLimit)) {
+            throw new \InvalidArgumentException('non-nullable pendingQuoteNotionalLimit cannot be null');
+        }
+        $this->container['pendingQuoteNotionalLimit'] = $pendingQuoteNotionalLimit;
 
         return $this;
     }

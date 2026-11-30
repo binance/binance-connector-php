@@ -29,6 +29,7 @@
 namespace Binance\Client\DerivativesTradingPortfolioMarginPro\Api;
 
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginAssetLeverageResponse;
+use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginTieredCollateralRatesResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\PortfolioMarginCollateralRateResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\PortfolioMarginProTieredCollateralRateResponse;
 use Binance\Client\DerivativesTradingPortfolioMarginPro\Model\QueryPortfolioMarginAssetIndexPriceResponse;
@@ -62,6 +63,7 @@ class MarketDataApi
     /** @var string[] */
     public const contentTypes = [
         'getPortfolioMarginAssetLeverage' => ['application/x-www-form-urlencoded'],
+        'getPortfolioMarginTieredCollateralRates' => ['application/x-www-form-urlencoded'],
         'portfolioMarginCollateralRate' => ['application/x-www-form-urlencoded'],
         'portfolioMarginProTieredCollateralRate' => ['application/x-www-form-urlencoded'],
         'queryPortfolioMarginAssetIndexPrice' => ['application/x-www-form-urlencoded'],
@@ -249,6 +251,150 @@ class MarketDataApi
         $queryParams['timestamp'] = $this->getTimestamp();
         $query = ObjectSerializer::buildQuery($queryParams);
         $queryParams['signature'] = $this->signer->sign($query.$httpBody);
+        $headers['X-MBX-APIKEY'] = $this->clientConfig->getSignatureConfiguration()->getApiKey();
+        $query = ObjectSerializer::buildQuery($queryParams);
+
+        return new Request(
+            'GET',
+            $operationHost.$resourcePath.($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getPortfolioMarginTieredCollateralRates.
+     *
+     * Get Portfolio Margin Tiered Collateral Rates (MARKET_DATA)
+     *
+     * @return ApiResponse<GetPortfolioMarginTieredCollateralRatesResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getPortfolioMarginTieredCollateralRates(): ApiResponse
+    {
+        return $this->getPortfolioMarginTieredCollateralRatesWithHttpInfo();
+    }
+
+    /**
+     * Operation getPortfolioMarginTieredCollateralRatesWithHttpInfo.
+     *
+     * Get Portfolio Margin Tiered Collateral Rates (MARKET_DATA)
+     *
+     * @return ApiResponse<GetPortfolioMarginTieredCollateralRatesResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getPortfolioMarginTieredCollateralRatesWithHttpInfo(): ApiResponse
+    {
+        $request = $this->getPortfolioMarginTieredCollateralRatesRequest();
+
+        try {
+            try {
+                $response = $this->client->send($request, []);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch ($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginTieredCollateralRatesResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginTieredCollateralRatesResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Binance\Client\DerivativesTradingPortfolioMarginPro\Model\GetPortfolioMarginTieredCollateralRatesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+
+                    throw $e;
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Create request for operation 'getPortfolioMarginTieredCollateralRates'.
+     *
+     * @return Request
+     *
+     * @throws \InvalidArgumentException
+     */
+    public function getPortfolioMarginTieredCollateralRatesRequest()
+    {
+        $contentType = self::contentTypes['getPortfolioMarginTieredCollateralRates'][0];
+
+        $resourcePath = '/sapi/v2/portfolio/retail/collateralRate';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            $contentType,
+            $multipart
+        );
+
+        $defaultHeaders = [];
+        $defaultHeaders['User-Agent'] = $this->userAgent;
+
+        if (self::HAS_TIME_UNIT && !empty($this->clientConfig->getTimeUnit())) {
+            $defaultHeaders['X-MBX-TIME-UNIT'] = $this->clientConfig->getTimeUnit();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->clientConfig->getUrl();
+
         $headers['X-MBX-APIKEY'] = $this->clientConfig->getSignatureConfiguration()->getApiKey();
         $query = ObjectSerializer::buildQuery($queryParams);
 

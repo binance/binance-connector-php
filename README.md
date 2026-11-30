@@ -38,6 +38,8 @@ Before using the connectors, ensure you have:
 - [binance-simple-earn](src/simple-earn) - Simple Earn connector
 - [binance-spot](src/spot) - Spot Trading connector
 - [binance-staking](src/staking) - Staking connector
+- [binance-stock-options](src/stock-options) - StockOptions connector
+- [binance-stocks](src/stocks) - StockOptions connector
 - [binance-sub-account](src/sub-account) - Sub Account connector
 - [binance-vip-loan](src/vip-loan) - VIP Loan connector
 - [binance-w3w-prediction](src/w3w-prediction) - W3W Prediction connector
@@ -144,6 +146,10 @@ When creating REST clients (such as SpotRestApi), you use one of the following t
 **Spot**: [Rest API](src/spot/example_rest.md)
 
 **Staking**: [Rest API](src/staking/example_rest.md)
+
+**Stock Options**: [Rest API](src/stock-options/example_rest.md)
+
+**Stocks**: [Rest API](src/stocks/example_rest.md)
 
 **Sub Account**: [Rest API](src/sub-account/example_rest.md)
 

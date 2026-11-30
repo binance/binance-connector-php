@@ -88,6 +88,10 @@
 
 [/dapi/v1/countdownCancelAll](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#auto-cancel-all-open-orders) - autoCancelAllOpenOrders - [AutoCancelAllOpenOrdersExample.php:17](/examples/derivatives-trading-coin-futures/trade/AutoCancelAllOpenOrdersExample.php#L17)
 
+[/dapi/v1/algoOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-algo-order) - cancelAlgoOrder - [CancelAlgoOrderExample.php:16](/examples/derivatives-trading-coin-futures/trade/CancelAlgoOrderExample.php#L16)
+
+[/dapi/v1/algoOpenOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-all-algo-open-orders) - cancelAllAlgoOpenOrders - [CancelAllAlgoOpenOrdersExample.php:15](/examples/derivatives-trading-coin-futures/trade/CancelAllAlgoOpenOrdersExample.php#L15)
+
 [/dapi/v1/allOpenOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-all-open-orders) - cancelAllOpenOrders - [CancelAllOpenOrdersExample.php:15](/examples/derivatives-trading-coin-futures/trade/CancelAllOpenOrdersExample.php#L15)
 
 [/dapi/v1/batchOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#cancel-multiple-orders) - cancelMultipleOrders - [CancelMultipleOrdersExample.php:17](/examples/derivatives-trading-coin-futures/trade/CancelMultipleOrdersExample.php#L17)
@@ -99,6 +103,8 @@
 [/dapi/v1/marginType](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-margin-type) - changeMarginType - [ChangeMarginTypeExample.php:18](/examples/derivatives-trading-coin-futures/trade/ChangeMarginTypeExample.php#L18)
 
 [/dapi/v1/positionSide/dual](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#change-position-mode) - changePositionMode - [ChangePositionModeExample.php:16](/examples/derivatives-trading-coin-futures/trade/ChangePositionModeExample.php#L16)
+
+[/dapi/v1/openAlgoOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#current-all-algo-open-orders) - currentAllAlgoOpenOrders - [CurrentAllAlgoOpenOrdersExample.php:17](/examples/derivatives-trading-coin-futures/trade/CurrentAllAlgoOpenOrdersExample.php#L17)
 
 [/dapi/v1/openOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#current-all-open-orders) - currentAllOpenOrders - [CurrentAllOpenOrdersExample.php:16](/examples/derivatives-trading-coin-futures/trade/CurrentAllOpenOrdersExample.php#L16)
 
@@ -112,6 +118,8 @@
 
 [/dapi/v1/order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#modify-order) - modifyOrder - [ModifyOrderExample.php:18](/examples/derivatives-trading-coin-futures/trade/ModifyOrderExample.php#L18)
 
+[/dapi/v1/algoOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-algo-order) - newAlgoOrder - [NewAlgoOrderExample.php:22](/examples/derivatives-trading-coin-futures/trade/NewAlgoOrderExample.php#L22)
+
 [/dapi/v1/order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#new-order) - newOrder - [NewOrderExample.php:20](/examples/derivatives-trading-coin-futures/trade/NewOrderExample.php#L20)
 
 [/dapi/v1/batchOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#place-multiple-orders) - placeMultipleOrders - [PlaceMultipleOrdersExample.php:16](/examples/derivatives-trading-coin-futures/trade/PlaceMultipleOrdersExample.php#L16)
@@ -119,6 +127,10 @@
 [/dapi/v1/adlQuantile](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-adl-quantile-estimation) - positionAdlQuantileEstimation - [PositionAdlQuantileEstimationExample.php:15](/examples/derivatives-trading-coin-futures/trade/PositionAdlQuantileEstimationExample.php#L15)
 
 [/dapi/v1/positionRisk](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#position-information) - positionInformation - [PositionInformationExample.php:16](/examples/derivatives-trading-coin-futures/trade/PositionInformationExample.php#L16)
+
+[/dapi/v1/algoOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-algo-order) - queryAlgoOrder - [QueryAlgoOrderExample.php:16](/examples/derivatives-trading-coin-futures/trade/QueryAlgoOrderExample.php#L16)
+
+[/dapi/v1/allAlgoOrders](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-all-algo-orders) - queryAllAlgoOrders - [QueryAllAlgoOrdersExample.php:19](/examples/derivatives-trading-coin-futures/trade/QueryAllAlgoOrdersExample.php#L19)
 
 [/dapi/v1/openOrder](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/trade#query-current-open-order) - queryCurrentOpenOrder - [QueryCurrentOpenOrderExample.php:17](/examples/derivatives-trading-coin-futures/trade/QueryCurrentOpenOrderExample.php#L17)
 

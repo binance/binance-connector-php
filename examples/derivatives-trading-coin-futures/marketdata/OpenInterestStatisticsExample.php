@@ -13,7 +13,7 @@ function openInterestStatisticsExample()
     $api = new DerivativesTradingCoinFuturesRestApi($configurationBuilder->build());
     $pair = 'BTCUSD';
     $period = Period::PERIOD_5M;
-    $contractType = ContractType::PERPETUAL;
+    $contractType = ContractType::ALL;
     $limit = 30;
     $startTime = 1623319461670;
     $endTime = 1641782889000;

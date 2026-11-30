@@ -28,7 +28,19 @@
 
 [/papi/v1/cm/positionSide/dual](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-cm-current-position-mode) - getCmCurrentPositionMode - [GetCmCurrentPositionModeExample.php:14](/examples/derivatives-trading-portfolio-margin/account/GetCmCurrentPositionModeExample.php#L14)
 
+[/papi/v1/cm/order/asyn/id](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-cm-futures-order-download-link-by-id) - getCmFuturesOrderDownloadLinkById - [GetCmFuturesOrderDownloadLinkByIdExample.php:15](/examples/derivatives-trading-portfolio-margin/account/GetCmFuturesOrderDownloadLinkByIdExample.php#L15)
+
+[/papi/v1/cm/trade/asyn/id](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-cm-futures-trade-download-link-by-id) - getCmFuturesTradeDownloadLinkById - [GetCmFuturesTradeDownloadLinkByIdExample.php:15](/examples/derivatives-trading-portfolio-margin/account/GetCmFuturesTradeDownloadLinkByIdExample.php#L15)
+
+[/papi/v1/cm/income/asyn/id](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-cm-futures-transaction-download-link-by-id) - getCmFuturesTransactionDownloadLinkById - [GetCmFuturesTransactionDownloadLinkByIdExample.php:15](/examples/derivatives-trading-portfolio-margin/account/GetCmFuturesTransactionDownloadLinkByIdExample.php#L15)
+
 [/papi/v1/cm/income](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-cm-income-history) - getCmIncomeHistory - [GetCmIncomeHistoryExample.php:20](/examples/derivatives-trading-portfolio-margin/account/GetCmIncomeHistoryExample.php#L20)
+
+[/papi/v1/cm/order/asyn](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-download-id-for-cm-futures-order-history) - getDownloadIdForCmFuturesOrderHistory - [GetDownloadIdForCmFuturesOrderHistoryExample.php:16](/examples/derivatives-trading-portfolio-margin/account/GetDownloadIdForCmFuturesOrderHistoryExample.php#L16)
+
+[/papi/v1/cm/trade/asyn](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-download-id-for-cm-futures-trade-history) - getDownloadIdForCmFuturesTradeHistory - [GetDownloadIdForCmFuturesTradeHistoryExample.php:16](/examples/derivatives-trading-portfolio-margin/account/GetDownloadIdForCmFuturesTradeHistoryExample.php#L16)
+
+[/papi/v1/cm/income/asyn](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-download-id-for-cm-futures-transaction-history) - getDownloadIdForCmFuturesTransactionHistory - [GetDownloadIdForCmFuturesTransactionHistoryExample.php:16](/examples/derivatives-trading-portfolio-margin/account/GetDownloadIdForCmFuturesTransactionHistoryExample.php#L16)
 
 [/papi/v1/um/order/asyn](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/account#get-download-id-for-um-futures-order-history) - getDownloadIdForUmFuturesOrderHistory - [GetDownloadIdForUmFuturesOrderHistoryExample.php:16](/examples/derivatives-trading-portfolio-margin/account/GetDownloadIdForUmFuturesOrderHistoryExample.php#L16)
 
@@ -90,6 +102,8 @@
 
 ## Trade
 
+[/papi/v1/cm/algo/allOpenOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-cm-algo-open-orders) - cancelAllCmAlgoOpenOrders - [CancelAllCmAlgoOpenOrdersExample.php:15](/examples/derivatives-trading-portfolio-margin/trade/CancelAllCmAlgoOpenOrdersExample.php#L15)
+
 [/papi/v1/cm/conditional/allOpenOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-cm-open-conditional-orders) - cancelAllCmOpenConditionalOrders - [CancelAllCmOpenConditionalOrdersExample.php:15](/examples/derivatives-trading-portfolio-margin/trade/CancelAllCmOpenConditionalOrdersExample.php#L15)
 
 [/papi/v1/cm/allOpenOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-cm-open-orders) - cancelAllCmOpenOrders - [CancelAllCmOpenOrdersExample.php:15](/examples/derivatives-trading-portfolio-margin/trade/CancelAllCmOpenOrdersExample.php#L15)
@@ -97,6 +111,8 @@
 [/papi/v1/um/algo/allOpenOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-um-algo-open-orders) - cancelAllUmAlgoOpenOrders - [CancelAllUmAlgoOpenOrdersExample.php:15](/examples/derivatives-trading-portfolio-margin/trade/CancelAllUmAlgoOpenOrdersExample.php#L15)
 
 [/papi/v1/um/allOpenOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-um-open-orders) - cancelAllUmOpenOrders - [CancelAllUmOpenOrdersExample.php:15](/examples/derivatives-trading-portfolio-margin/trade/CancelAllUmOpenOrdersExample.php#L15)
+
+[/papi/v1/cm/algo/order](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-cm-algo-order) - cancelCmAlgoOrder - [CancelCmAlgoOrderExample.php:16](/examples/derivatives-trading-portfolio-margin/trade/CancelCmAlgoOrderExample.php#L16)
 
 [/papi/v1/cm/conditional/order](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-cm-conditional-order) - cancelCmConditionalOrder - [CancelCmConditionalOrderExample.php:17](/examples/derivatives-trading-portfolio-margin/trade/CancelCmConditionalOrderExample.php#L17)
 
@@ -134,6 +150,8 @@
 
 [/papi/v1/um/order](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#modify-um-order) - modifyUmOrder - [ModifyUmOrderExample.php:20](/examples/derivatives-trading-portfolio-margin/trade/ModifyUmOrderExample.php#L20)
 
+[/papi/v1/cm/algo/order](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#new-cm-algo-order) - newCmAlgoOrder - [NewCmAlgoOrderExample.php:22](/examples/derivatives-trading-portfolio-margin/trade/NewCmAlgoOrderExample.php#L22)
+
 [/papi/v1/cm/conditional/order](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#new-cm-conditional-order) - newCmConditionalOrder - [NewCmConditionalOrderExample.php:20](/examples/derivatives-trading-portfolio-margin/trade/NewCmConditionalOrderExample.php#L20)
 
 [/papi/v1/cm/order](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#new-cm-order) - newCmOrder - [NewCmOrderExample.php:20](/examples/derivatives-trading-portfolio-margin/trade/NewCmOrderExample.php#L20)
@@ -148,6 +166,8 @@
 
 [/papi/v1/cm/allOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-cm-orders) - queryAllCmOrders - [QueryAllCmOrdersExample.php:20](/examples/derivatives-trading-portfolio-margin/trade/QueryAllCmOrdersExample.php#L20)
 
+[/papi/v1/cm/algo/openAlgoOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-current-cm-open-algo-orders) - queryAllCurrentCmOpenAlgoOrders - [QueryAllCurrentCmOpenAlgoOrdersExample.php:17](/examples/derivatives-trading-portfolio-margin/trade/QueryAllCurrentCmOpenAlgoOrdersExample.php#L17)
+
 [/papi/v1/cm/conditional/openOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-current-cm-open-conditional-orders) - queryAllCurrentCmOpenConditionalOrders - [QueryAllCurrentCmOpenConditionalOrdersExample.php:15](/examples/derivatives-trading-portfolio-margin/trade/QueryAllCurrentCmOpenConditionalOrdersExample.php#L15)
 
 [/papi/v1/cm/openOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-current-cm-open-orders) - queryAllCurrentCmOpenOrders - [QueryAllCurrentCmOpenOrdersExample.php:16](/examples/derivatives-trading-portfolio-margin/trade/QueryAllCurrentCmOpenOrdersExample.php#L16)
@@ -160,11 +180,15 @@
 
 [/papi/v1/um/allOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-um-orders) - queryAllUmOrders - [QueryAllUmOrdersExample.php:19](/examples/derivatives-trading-portfolio-margin/trade/QueryAllUmOrdersExample.php#L19)
 
+[/papi/v1/cm/algo/allAlgoOrders](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-algo-order-history) - queryCmAlgoOrderHistory - [QueryCmAlgoOrderHistoryExample.php:19](/examples/derivatives-trading-portfolio-margin/trade/QueryCmAlgoOrderHistoryExample.php#L19)
+
 [/papi/v1/cm/conditional/orderHistory](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-conditional-order-history) - queryCmConditionalOrderHistory - [QueryCmConditionalOrderHistoryExample.php:17](/examples/derivatives-trading-portfolio-margin/trade/QueryCmConditionalOrderHistoryExample.php#L17)
 
 [/papi/v1/cm/orderAmendment](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-modify-order-history) - queryCmModifyOrderHistory - [QueryCmModifyOrderHistoryExample.php:20](/examples/derivatives-trading-portfolio-margin/trade/QueryCmModifyOrderHistoryExample.php#L20)
 
 [/papi/v1/cm/order](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-order) - queryCmOrder - [QueryCmOrderExample.php:17](/examples/derivatives-trading-portfolio-margin/trade/QueryCmOrderExample.php#L17)
+
+[/papi/v1/cm/algo/algoOrder](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-current-cm-open-algo-order) - queryCurrentCmOpenAlgoOrder - [QueryCurrentCmOpenAlgoOrderExample.php:16](/examples/derivatives-trading-portfolio-margin/trade/QueryCurrentCmOpenAlgoOrderExample.php#L16)
 
 [/papi/v1/cm/conditional/openOrder](https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-current-cm-open-conditional-order) - queryCurrentCmOpenConditionalOrder - [QueryCurrentCmOpenConditionalOrderExample.php:17](/examples/derivatives-trading-portfolio-margin/trade/QueryCurrentCmOpenConditionalOrderExample.php#L17)
 

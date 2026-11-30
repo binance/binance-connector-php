@@ -89,6 +89,7 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => '\Binance\Client\Spot\Model\PendingPegPriceType',
         'pendingPegOffsetType' => '\Binance\Client\Spot\Model\PendingPegOffsetType',
         'pendingPegOffsetValue' => 'int',
+        'workingQuoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -131,6 +132,7 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => null,
         'pendingPegOffsetType' => null,
         'pendingPegOffsetValue' => null,
+        'workingQuoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -169,6 +171,7 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => false,
         'pendingPegOffsetType' => false,
         'pendingPegOffsetValue' => false,
+        'workingQuoteNotionalLimit' => false,
         'recvWindow' => false,
     ];
 
@@ -215,6 +218,7 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => 'pendingPegPriceType',
         'pendingPegOffsetType' => 'pendingPegOffsetType',
         'pendingPegOffsetValue' => 'pendingPegOffsetValue',
+        'workingQuoteNotionalLimit' => 'workingQuoteNotionalLimit',
         'recvWindow' => 'recvWindow',
     ];
 
@@ -253,6 +257,7 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => 'setPendingPegPriceType',
         'pendingPegOffsetType' => 'setPendingPegOffsetType',
         'pendingPegOffsetValue' => 'setPendingPegOffsetValue',
+        'workingQuoteNotionalLimit' => 'setWorkingQuoteNotionalLimit',
         'recvWindow' => 'setRecvWindow',
     ];
 
@@ -291,6 +296,7 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'pendingPegPriceType' => 'getPendingPegPriceType',
         'pendingPegOffsetType' => 'getPendingPegOffsetType',
         'pendingPegOffsetValue' => 'getPendingPegOffsetValue',
+        'workingQuoteNotionalLimit' => 'getWorkingQuoteNotionalLimit',
         'recvWindow' => 'getRecvWindow',
     ];
 
@@ -338,6 +344,7 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         $this->setIfExists('pendingPegPriceType', $data ?? [], null);
         $this->setIfExists('pendingPegOffsetType', $data ?? [], null);
         $this->setIfExists('pendingPegOffsetValue', $data ?? [], null);
+        $this->setIfExists('workingQuoteNotionalLimit', $data ?? [], null);
         $this->setIfExists('recvWindow', $data ?? [], null);
     }
 
@@ -1275,6 +1282,33 @@ class OrderListOpoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable pendingPegOffsetValue cannot be null');
         }
         $this->container['pendingPegOffsetValue'] = $pendingPegOffsetValue;
+
+        return $this;
+    }
+
+    /**
+     * Gets workingQuoteNotionalLimit.
+     *
+     * @return null|float
+     */
+    public function getWorkingQuoteNotionalLimit()
+    {
+        return $this->container['workingQuoteNotionalLimit'];
+    }
+
+    /**
+     * Sets workingQuoteNotionalLimit.
+     *
+     * @param null|float $workingQuoteNotionalLimit Quote notional limit for the working LIMIT order on the BUY side. See Quote Notional Limit.
+     *
+     * @return self
+     */
+    public function setWorkingQuoteNotionalLimit($workingQuoteNotionalLimit)
+    {
+        if (is_null($workingQuoteNotionalLimit)) {
+            throw new \InvalidArgumentException('non-nullable workingQuoteNotionalLimit cannot be null');
+        }
+        $this->container['workingQuoteNotionalLimit'] = $workingQuoteNotionalLimit;
 
         return $this;
     }

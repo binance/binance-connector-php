@@ -1,5 +1,21 @@
 # Changelog
 
+## 9.0.0 - 2026-11-30
+
+**Derivatives Trading Portfolio Margin Pro**
+
+### Added (1)
+
+#### REST API
+
+- `getPortfolioMarginTieredCollateralRates()` (`GET /sapi/v2/portfolio/retail/collateralRate`)
+
+### Changed (1)
+
+#### REST API
+
+- Added response schema `getPortfolioMarginTieredCollateralRatesResponse`
+
 ## 8.0.0 - 2026-10-28
 
 **Derivatives Trading Portfolio Margin Pro**
