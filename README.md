@@ -38,8 +38,8 @@ Before using the connectors, ensure you have:
 - [binance-simple-earn](src/simple-earn) - Simple Earn connector
 - [binance-spot](src/spot) - Spot Trading connector
 - [binance-staking](src/staking) - Staking connector
-- [binance-stock-options](src/stock-options) - StockOptions connector
-- [binance-stocks](src/stocks) - StockOptions connector
+- [binance-stock-options](src/stock-options) - Stock Options connector
+- [binance-stocks](src/stocks) - Stocks connector
 - [binance-sub-account](src/sub-account) - Sub Account connector
 - [binance-vip-loan](src/vip-loan) - VIP Loan connector
 - [binance-w3w-prediction](src/w3w-prediction) - W3W Prediction connector
