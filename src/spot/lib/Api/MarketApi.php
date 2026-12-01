@@ -530,7 +530,7 @@ class MarketApi
      * Order book
      *
      * @param string            $symbol       symbol (required)
-     * @param null|int          $limit        If limit &gt; 5000, only 5000 entries will be returned. (optional)
+     * @param null|int          $limit        If limit &gt; 7500, only 7500 entries will be returned. (optional)
      * @param null|SymbolStatus $symbolStatus Filters for symbols that have this &#x60;tradingStatus&#x60;. A status mismatch returns error &#x60;-1220 SYMBOL_DOES_NOT_MATCH_STATUS&#x60;. (optional)
      *
      * @return ApiResponse<DepthResponse>
@@ -549,7 +549,7 @@ class MarketApi
      * Order book
      *
      * @param string            $symbol       (required)
-     * @param null|int          $limit        If limit &gt; 5000, only 5000 entries will be returned. (optional)
+     * @param null|int          $limit        If limit &gt; 7500, only 7500 entries will be returned. (optional)
      * @param null|SymbolStatus $symbolStatus Filters for symbols that have this &#x60;tradingStatus&#x60;. A status mismatch returns error &#x60;-1220 SYMBOL_DOES_NOT_MATCH_STATUS&#x60;. (optional)
      *
      * @return ApiResponse<DepthResponse>
@@ -630,7 +630,7 @@ class MarketApi
      * Create request for operation 'depth'.
      *
      * @param string            $symbol       (required)
-     * @param null|int          $limit        If limit &gt; 5000, only 5000 entries will be returned. (optional)
+     * @param null|int          $limit        If limit &gt; 7500, only 7500 entries will be returned. (optional)
      * @param null|SymbolStatus $symbolStatus Filters for symbols that have this &#x60;tradingStatus&#x60;. A status mismatch returns error &#x60;-1220 SYMBOL_DOES_NOT_MATCH_STATUS&#x60;. (optional)
      *
      * @return Request
@@ -648,8 +648,8 @@ class MarketApi
             );
         }
 
-        if (null !== $limit && $limit > 5000) {
-            throw new \InvalidArgumentException('invalid value for "$limit" when calling MarketApi.depth, must be smaller than or equal to 5000.');
+        if (null !== $limit && $limit > 7500) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling MarketApi.depth, must be smaller than or equal to 7500.');
         }
 
         $resourcePath = '/api/v3/depth';

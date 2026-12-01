@@ -79,6 +79,8 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
         'cancelReplaceAllowed' => 'bool',
         'amendAllowed' => 'bool',
         'pegInstructionsAllowed' => 'bool',
+        'marketQuoteNotionalLimitAllowed' => 'bool',
+        'limitQuoteNotionalLimitAllowed' => 'bool',
         'isSpotTradingAllowed' => 'bool',
         'isMarginTradingAllowed' => 'bool',
         'filters' => '\Binance\Client\Spot\Model\MyFiltersResponseSymbolFiltersInner[]',
@@ -117,6 +119,8 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
         'cancelReplaceAllowed' => null,
         'amendAllowed' => null,
         'pegInstructionsAllowed' => null,
+        'marketQuoteNotionalLimitAllowed' => null,
+        'limitQuoteNotionalLimitAllowed' => null,
         'isSpotTradingAllowed' => null,
         'isMarginTradingAllowed' => null,
         'filters' => null,
@@ -151,6 +155,8 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
         'cancelReplaceAllowed' => false,
         'amendAllowed' => false,
         'pegInstructionsAllowed' => false,
+        'marketQuoteNotionalLimitAllowed' => false,
+        'limitQuoteNotionalLimitAllowed' => false,
         'isSpotTradingAllowed' => false,
         'isMarginTradingAllowed' => false,
         'filters' => false,
@@ -193,6 +199,8 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
         'cancelReplaceAllowed' => 'cancelReplaceAllowed',
         'amendAllowed' => 'amendAllowed',
         'pegInstructionsAllowed' => 'pegInstructionsAllowed',
+        'marketQuoteNotionalLimitAllowed' => 'marketQuoteNotionalLimitAllowed',
+        'limitQuoteNotionalLimitAllowed' => 'limitQuoteNotionalLimitAllowed',
         'isSpotTradingAllowed' => 'isSpotTradingAllowed',
         'isMarginTradingAllowed' => 'isMarginTradingAllowed',
         'filters' => 'filters',
@@ -227,6 +235,8 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
         'cancelReplaceAllowed' => 'setCancelReplaceAllowed',
         'amendAllowed' => 'setAmendAllowed',
         'pegInstructionsAllowed' => 'setPegInstructionsAllowed',
+        'marketQuoteNotionalLimitAllowed' => 'setMarketQuoteNotionalLimitAllowed',
+        'limitQuoteNotionalLimitAllowed' => 'setLimitQuoteNotionalLimitAllowed',
         'isSpotTradingAllowed' => 'setIsSpotTradingAllowed',
         'isMarginTradingAllowed' => 'setIsMarginTradingAllowed',
         'filters' => 'setFilters',
@@ -261,6 +271,8 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
         'cancelReplaceAllowed' => 'getCancelReplaceAllowed',
         'amendAllowed' => 'getAmendAllowed',
         'pegInstructionsAllowed' => 'getPegInstructionsAllowed',
+        'marketQuoteNotionalLimitAllowed' => 'getMarketQuoteNotionalLimitAllowed',
+        'limitQuoteNotionalLimitAllowed' => 'getLimitQuoteNotionalLimitAllowed',
         'isSpotTradingAllowed' => 'getIsSpotTradingAllowed',
         'isMarginTradingAllowed' => 'getIsMarginTradingAllowed',
         'filters' => 'getFilters',
@@ -304,6 +316,8 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
         $this->setIfExists('cancelReplaceAllowed', $data ?? [], null);
         $this->setIfExists('amendAllowed', $data ?? [], null);
         $this->setIfExists('pegInstructionsAllowed', $data ?? [], null);
+        $this->setIfExists('marketQuoteNotionalLimitAllowed', $data ?? [], null);
+        $this->setIfExists('limitQuoteNotionalLimitAllowed', $data ?? [], null);
         $this->setIfExists('isSpotTradingAllowed', $data ?? [], null);
         $this->setIfExists('isMarginTradingAllowed', $data ?? [], null);
         $this->setIfExists('filters', $data ?? [], null);
@@ -950,6 +964,60 @@ class ExchangeInfoResponseSymbolsInner implements ModelInterface, \ArrayAccess, 
             throw new \InvalidArgumentException('non-nullable pegInstructionsAllowed cannot be null');
         }
         $this->container['pegInstructionsAllowed'] = $pegInstructionsAllowed;
+
+        return $this;
+    }
+
+    /**
+     * Gets marketQuoteNotionalLimitAllowed.
+     *
+     * @return null|bool
+     */
+    public function getMarketQuoteNotionalLimitAllowed()
+    {
+        return $this->container['marketQuoteNotionalLimitAllowed'];
+    }
+
+    /**
+     * Sets marketQuoteNotionalLimitAllowed.
+     *
+     * @param null|bool $marketQuoteNotionalLimitAllowed marketQuoteNotionalLimitAllowed
+     *
+     * @return self
+     */
+    public function setMarketQuoteNotionalLimitAllowed($marketQuoteNotionalLimitAllowed)
+    {
+        if (is_null($marketQuoteNotionalLimitAllowed)) {
+            throw new \InvalidArgumentException('non-nullable marketQuoteNotionalLimitAllowed cannot be null');
+        }
+        $this->container['marketQuoteNotionalLimitAllowed'] = $marketQuoteNotionalLimitAllowed;
+
+        return $this;
+    }
+
+    /**
+     * Gets limitQuoteNotionalLimitAllowed.
+     *
+     * @return null|bool
+     */
+    public function getLimitQuoteNotionalLimitAllowed()
+    {
+        return $this->container['limitQuoteNotionalLimitAllowed'];
+    }
+
+    /**
+     * Sets limitQuoteNotionalLimitAllowed.
+     *
+     * @param null|bool $limitQuoteNotionalLimitAllowed limitQuoteNotionalLimitAllowed
+     *
+     * @return self
+     */
+    public function setLimitQuoteNotionalLimitAllowed($limitQuoteNotionalLimitAllowed)
+    {
+        if (is_null($limitQuoteNotionalLimitAllowed)) {
+            throw new \InvalidArgumentException('non-nullable limitQuoteNotionalLimitAllowed cannot be null');
+        }
+        $this->container['limitQuoteNotionalLimitAllowed'] = $limitQuoteNotionalLimitAllowed;
 
         return $this;
     }

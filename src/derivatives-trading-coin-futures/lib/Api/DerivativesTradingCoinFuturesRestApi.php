@@ -9,6 +9,8 @@ use Binance\Client\DerivativesTradingCoinFutures\Model\AutoCancelAllOpenOrdersRe
 use Binance\Client\DerivativesTradingCoinFutures\Model\AutoCancelAllOpenOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\AutoCloseType;
 use Binance\Client\DerivativesTradingCoinFutures\Model\BasisResponse;
+use Binance\Client\DerivativesTradingCoinFutures\Model\CancelAlgoOrderResponse;
+use Binance\Client\DerivativesTradingCoinFutures\Model\CancelAllAlgoOpenOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\CancelAllOpenOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\CancelMultipleOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\CancelOrderResponse;
@@ -22,6 +24,7 @@ use Binance\Client\DerivativesTradingCoinFutures\Model\CheckServerTimeResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\CompressedAggregateTradesListResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\ContinuousContractKlineCandlestickDataResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\ContractType;
+use Binance\Client\DerivativesTradingCoinFutures\Model\CurrentAllAlgoOpenOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\CurrentAllOpenOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\ExchangeInformationResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\FuturesAccountBalanceResponse;
@@ -51,6 +54,8 @@ use Binance\Client\DerivativesTradingCoinFutures\Model\ModifyMultipleOrdersReque
 use Binance\Client\DerivativesTradingCoinFutures\Model\ModifyMultipleOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\ModifyOrderRequest;
 use Binance\Client\DerivativesTradingCoinFutures\Model\ModifyOrderResponse;
+use Binance\Client\DerivativesTradingCoinFutures\Model\NewAlgoOrderRequest;
+use Binance\Client\DerivativesTradingCoinFutures\Model\NewAlgoOrderResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\NewOrderRequest;
 use Binance\Client\DerivativesTradingCoinFutures\Model\NewOrderResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\NotionalBracketForPairResponse;
@@ -67,6 +72,8 @@ use Binance\Client\DerivativesTradingCoinFutures\Model\PlaceMultipleOrdersRespon
 use Binance\Client\DerivativesTradingCoinFutures\Model\PositionAdlQuantileEstimationResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\PositionInformationResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\PremiumIndexKlineDataResponse;
+use Binance\Client\DerivativesTradingCoinFutures\Model\QueryAlgoOrderResponse;
+use Binance\Client\DerivativesTradingCoinFutures\Model\QueryAllAlgoOrdersResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\QueryCurrentOpenOrderResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\QueryIndexPriceConstituentsResponse;
 use Binance\Client\DerivativesTradingCoinFutures\Model\QueryOrderResponse;
@@ -916,6 +923,43 @@ class DerivativesTradingCoinFuturesRestApi
     }
 
     /**
+     * Operation cancelAlgoOrder.
+     *
+     * Cancel Algo Order (TRADE)
+     *
+     * @param null|int    $algoId       algoId (optional)
+     * @param null|string $clientAlgoId clientAlgoId (optional)
+     * @param null|int    $recvWindow   recvWindow (optional)
+     *
+     * @return ApiResponse<CancelAlgoOrderResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function cancelAlgoOrder($algoId = null, $clientAlgoId = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->cancelAlgoOrder($algoId, $clientAlgoId, $recvWindow);
+    }
+
+    /**
+     * Operation cancelAllAlgoOpenOrders.
+     *
+     * Cancel All Algo Open Orders (TRADE)
+     *
+     * @param string   $symbol     symbol (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<CancelAllAlgoOpenOrdersResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function cancelAllAlgoOpenOrders($symbol, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->cancelAllAlgoOpenOrders($symbol, $recvWindow);
+    }
+
+    /**
      * Operation cancelAllOpenOrders.
      *
      * Cancel All Open Orders (TRADE)
@@ -1022,6 +1066,26 @@ class DerivativesTradingCoinFuturesRestApi
     public function changePositionMode($changePositionModeRequest): ApiResponse
     {
         return $this->tradeApi->changePositionMode($changePositionModeRequest);
+    }
+
+    /**
+     * Operation currentAllAlgoOpenOrders.
+     *
+     * Current All Algo Open Orders (USER_DATA)
+     *
+     * @param null|string $algoType   algoType (optional)
+     * @param null|string $symbol     symbol (optional)
+     * @param null|int    $algoId     algoId (optional)
+     * @param null|int    $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<CurrentAllAlgoOpenOrdersResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function currentAllAlgoOpenOrders($algoType = null, $symbol = null, $algoId = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->currentAllAlgoOpenOrders($algoType, $symbol, $algoId, $recvWindow);
     }
 
     /**
@@ -1140,6 +1204,23 @@ class DerivativesTradingCoinFuturesRestApi
     }
 
     /**
+     * Operation newAlgoOrder.
+     *
+     * New Algo Order (TRADE)
+     *
+     * @param NewAlgoOrderRequest $newAlgoOrderRequest newAlgoOrderRequest (required)
+     *
+     * @return ApiResponse<NewAlgoOrderResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function newAlgoOrder($newAlgoOrderRequest): ApiResponse
+    {
+        return $this->tradeApi->newAlgoOrder($newAlgoOrderRequest);
+    }
+
+    /**
      * Operation newOrder.
      *
      * New Order (TRADE)
@@ -1208,6 +1289,47 @@ class DerivativesTradingCoinFuturesRestApi
     public function positionInformation($marginAsset = null, $pair = null, $recvWindow = null): ApiResponse
     {
         return $this->tradeApi->positionInformation($marginAsset, $pair, $recvWindow);
+    }
+
+    /**
+     * Operation queryAlgoOrder.
+     *
+     * Query Algo Order (USER_DATA)
+     *
+     * @param null|int    $algoId       Order ID (optional)
+     * @param null|string $clientAlgoId Client order ID (optional)
+     * @param null|int    $recvWindow   recvWindow (optional)
+     *
+     * @return ApiResponse<QueryAlgoOrderResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function queryAlgoOrder($algoId = null, $clientAlgoId = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->queryAlgoOrder($algoId, $clientAlgoId, $recvWindow);
+    }
+
+    /**
+     * Operation queryAllAlgoOrders.
+     *
+     * Query All Algo Orders (USER_DATA)
+     *
+     * @param string   $symbol     Symbol (required)
+     * @param null|int $algoId     algoId (optional)
+     * @param null|int $startTime  startTime (optional)
+     * @param null|int $endTime    endTime (optional)
+     * @param null|int $limit      limit (optional)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<QueryAllAlgoOrdersResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function queryAllAlgoOrders($symbol, $algoId = null, $startTime = null, $endTime = null, $limit = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->queryAllAlgoOrders($symbol, $algoId, $startTime, $endTime, $limit, $recvWindow);
     }
 
     /**

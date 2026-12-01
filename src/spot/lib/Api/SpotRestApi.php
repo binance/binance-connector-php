@@ -491,7 +491,7 @@ class SpotRestApi
      * Order book
      *
      * @param string            $symbol       symbol (required)
-     * @param null|int          $limit        If limit &gt; 5000, only 5000 entries will be returned. (optional)
+     * @param null|int          $limit        If limit &gt; 7500, only 7500 entries will be returned. (optional)
      * @param null|SymbolStatus $symbolStatus Filters for symbols that have this &#x60;tradingStatus&#x60;. A status mismatch returns error &#x60;-1220 SYMBOL_DOES_NOT_MATCH_STATUS&#x60;. (optional)
      *
      * @return ApiResponse<DepthResponse>

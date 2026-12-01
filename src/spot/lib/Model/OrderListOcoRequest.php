@@ -66,7 +66,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'quantity' => 'float',
         'aboveType' => '\Binance\Client\Spot\Model\AboveType',
         'aboveClientOrderId' => 'string',
-        'aboveIcebergQty' => 'int',
+        'aboveIcebergQty' => 'float',
         'abovePrice' => 'float',
         'aboveStopPrice' => 'float',
         'aboveTrailingDelta' => 'int',
@@ -78,7 +78,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'abovePegOffsetValue' => 'int',
         'belowType' => '\Binance\Client\Spot\Model\BelowType',
         'belowClientOrderId' => 'string',
-        'belowIcebergQty' => 'int',
+        'belowIcebergQty' => 'float',
         'belowPrice' => 'float',
         'belowStopPrice' => 'float',
         'belowTrailingDelta' => 'int',
@@ -90,6 +90,8 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'belowPegOffsetValue' => 'int',
         'newOrderRespType' => '\Binance\Client\Spot\Model\NewOrderRespType',
         'selfTradePreventionMode' => '\Binance\Client\Spot\Model\SelfTradePreventionMode',
+        'aboveQuoteNotionalLimit' => 'float',
+        'belowQuoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -109,7 +111,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'quantity' => 'float',
         'aboveType' => null,
         'aboveClientOrderId' => null,
-        'aboveIcebergQty' => 'int64',
+        'aboveIcebergQty' => 'float',
         'abovePrice' => 'float',
         'aboveStopPrice' => 'float',
         'aboveTrailingDelta' => 'int64',
@@ -121,7 +123,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'abovePegOffsetValue' => null,
         'belowType' => null,
         'belowClientOrderId' => null,
-        'belowIcebergQty' => 'int64',
+        'belowIcebergQty' => 'float',
         'belowPrice' => 'float',
         'belowStopPrice' => 'float',
         'belowTrailingDelta' => 'int64',
@@ -133,6 +135,8 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'belowPegOffsetValue' => null,
         'newOrderRespType' => null,
         'selfTradePreventionMode' => null,
+        'aboveQuoteNotionalLimit' => 'float',
+        'belowQuoteNotionalLimit' => 'float',
         'recvWindow' => 'float',
     ];
 
@@ -172,6 +176,8 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'belowPegOffsetValue' => false,
         'newOrderRespType' => false,
         'selfTradePreventionMode' => false,
+        'aboveQuoteNotionalLimit' => false,
+        'belowQuoteNotionalLimit' => false,
         'recvWindow' => false,
     ];
 
@@ -219,6 +225,8 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'belowPegOffsetValue' => 'belowPegOffsetValue',
         'newOrderRespType' => 'newOrderRespType',
         'selfTradePreventionMode' => 'selfTradePreventionMode',
+        'aboveQuoteNotionalLimit' => 'aboveQuoteNotionalLimit',
+        'belowQuoteNotionalLimit' => 'belowQuoteNotionalLimit',
         'recvWindow' => 'recvWindow',
     ];
 
@@ -258,6 +266,8 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'belowPegOffsetValue' => 'setBelowPegOffsetValue',
         'newOrderRespType' => 'setNewOrderRespType',
         'selfTradePreventionMode' => 'setSelfTradePreventionMode',
+        'aboveQuoteNotionalLimit' => 'setAboveQuoteNotionalLimit',
+        'belowQuoteNotionalLimit' => 'setBelowQuoteNotionalLimit',
         'recvWindow' => 'setRecvWindow',
     ];
 
@@ -297,6 +307,8 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         'belowPegOffsetValue' => 'getBelowPegOffsetValue',
         'newOrderRespType' => 'getNewOrderRespType',
         'selfTradePreventionMode' => 'getSelfTradePreventionMode',
+        'aboveQuoteNotionalLimit' => 'getAboveQuoteNotionalLimit',
+        'belowQuoteNotionalLimit' => 'getBelowQuoteNotionalLimit',
         'recvWindow' => 'getRecvWindow',
     ];
 
@@ -345,6 +357,8 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
         $this->setIfExists('belowPegOffsetValue', $data ?? [], null);
         $this->setIfExists('newOrderRespType', $data ?? [], null);
         $this->setIfExists('selfTradePreventionMode', $data ?? [], null);
+        $this->setIfExists('aboveQuoteNotionalLimit', $data ?? [], null);
+        $this->setIfExists('belowQuoteNotionalLimit', $data ?? [], null);
         $this->setIfExists('recvWindow', $data ?? [], null);
     }
 
@@ -659,7 +673,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
     /**
      * Gets aboveIcebergQty.
      *
-     * @return null|int
+     * @return null|float
      */
     public function getAboveIcebergQty()
     {
@@ -669,7 +683,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
     /**
      * Sets aboveIcebergQty.
      *
-     * @param null|int $aboveIcebergQty note that this can only be used if `aboveTimeInForce` is `GTC`
+     * @param null|float $aboveIcebergQty note that this can only be used if `aboveTimeInForce` is `GTC`
      *
      * @return self
      */
@@ -983,7 +997,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
     /**
      * Gets belowIcebergQty.
      *
-     * @return null|int
+     * @return null|float
      */
     public function getBelowIcebergQty()
     {
@@ -993,7 +1007,7 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
     /**
      * Sets belowIcebergQty.
      *
-     * @param null|int $belowIcebergQty note that this can only be used if `belowTimeInForce` is `GTC`
+     * @param null|float $belowIcebergQty note that this can only be used if `belowTimeInForce` is `GTC`
      *
      * @return self
      */
@@ -1300,6 +1314,60 @@ class OrderListOcoRequest implements ModelInterface, \ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable selfTradePreventionMode cannot be null');
         }
         $this->container['selfTradePreventionMode'] = $selfTradePreventionMode;
+
+        return $this;
+    }
+
+    /**
+     * Gets aboveQuoteNotionalLimit.
+     *
+     * @return null|float
+     */
+    public function getAboveQuoteNotionalLimit()
+    {
+        return $this->container['aboveQuoteNotionalLimit'];
+    }
+
+    /**
+     * Sets aboveQuoteNotionalLimit.
+     *
+     * @param null|float $aboveQuoteNotionalLimit Quote notional limit for the above order (only for orders on the BUY side). See Quote Notional Limit.
+     *
+     * @return self
+     */
+    public function setAboveQuoteNotionalLimit($aboveQuoteNotionalLimit)
+    {
+        if (is_null($aboveQuoteNotionalLimit)) {
+            throw new \InvalidArgumentException('non-nullable aboveQuoteNotionalLimit cannot be null');
+        }
+        $this->container['aboveQuoteNotionalLimit'] = $aboveQuoteNotionalLimit;
+
+        return $this;
+    }
+
+    /**
+     * Gets belowQuoteNotionalLimit.
+     *
+     * @return null|float
+     */
+    public function getBelowQuoteNotionalLimit()
+    {
+        return $this->container['belowQuoteNotionalLimit'];
+    }
+
+    /**
+     * Sets belowQuoteNotionalLimit.
+     *
+     * @param null|float $belowQuoteNotionalLimit Quote notional limit for the below order (only for orders on the BUY side). See Quote Notional Limit.
+     *
+     * @return self
+     */
+    public function setBelowQuoteNotionalLimit($belowQuoteNotionalLimit)
+    {
+        if (is_null($belowQuoteNotionalLimit)) {
+            throw new \InvalidArgumentException('non-nullable belowQuoteNotionalLimit cannot be null');
+        }
+        $this->container['belowQuoteNotionalLimit'] = $belowQuoteNotionalLimit;
 
         return $this;
     }

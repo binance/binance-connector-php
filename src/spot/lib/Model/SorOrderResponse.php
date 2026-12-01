@@ -79,6 +79,19 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'workingFloor' => 'string',
         'selfTradePreventionMode' => 'string',
         'usedSor' => 'bool',
+        'stopPrice' => 'string',
+        'trailingDelta' => 'int',
+        'icebergQty' => 'string',
+        'strategyId' => 'int',
+        'strategyType' => 'int',
+        'preventedMatchId' => 'int',
+        'preventedQuantity' => 'string',
+        'trailingTime' => 'int',
+        'pegPriceType' => 'string',
+        'pegOffsetType' => 'string',
+        'pegOffsetValue' => 'int',
+        'peggedPrice' => 'string',
+        'expiryReason' => 'string',
     ];
 
     /**
@@ -110,6 +123,19 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'workingFloor' => null,
         'selfTradePreventionMode' => null,
         'usedSor' => null,
+        'stopPrice' => null,
+        'trailingDelta' => 'int64',
+        'icebergQty' => null,
+        'strategyId' => 'int64',
+        'strategyType' => 'int64',
+        'preventedMatchId' => 'int64',
+        'preventedQuantity' => null,
+        'trailingTime' => 'int64',
+        'pegPriceType' => null,
+        'pegOffsetType' => null,
+        'pegOffsetValue' => 'int64',
+        'peggedPrice' => null,
+        'expiryReason' => null,
     ];
 
     /**
@@ -137,6 +163,19 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'workingFloor' => false,
         'selfTradePreventionMode' => false,
         'usedSor' => false,
+        'stopPrice' => false,
+        'trailingDelta' => false,
+        'icebergQty' => false,
+        'strategyId' => false,
+        'strategyType' => false,
+        'preventedMatchId' => false,
+        'preventedQuantity' => false,
+        'trailingTime' => false,
+        'pegPriceType' => false,
+        'pegOffsetType' => false,
+        'pegOffsetValue' => false,
+        'peggedPrice' => false,
+        'expiryReason' => false,
     ];
 
     /**
@@ -172,6 +211,19 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'workingFloor' => 'workingFloor',
         'selfTradePreventionMode' => 'selfTradePreventionMode',
         'usedSor' => 'usedSor',
+        'stopPrice' => 'stopPrice',
+        'trailingDelta' => 'trailingDelta',
+        'icebergQty' => 'icebergQty',
+        'strategyId' => 'strategyId',
+        'strategyType' => 'strategyType',
+        'preventedMatchId' => 'preventedMatchId',
+        'preventedQuantity' => 'preventedQuantity',
+        'trailingTime' => 'trailingTime',
+        'pegPriceType' => 'pegPriceType',
+        'pegOffsetType' => 'pegOffsetType',
+        'pegOffsetValue' => 'pegOffsetValue',
+        'peggedPrice' => 'peggedPrice',
+        'expiryReason' => 'expiryReason',
     ];
 
     /**
@@ -199,6 +251,19 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'workingFloor' => 'setWorkingFloor',
         'selfTradePreventionMode' => 'setSelfTradePreventionMode',
         'usedSor' => 'setUsedSor',
+        'stopPrice' => 'setStopPrice',
+        'trailingDelta' => 'setTrailingDelta',
+        'icebergQty' => 'setIcebergQty',
+        'strategyId' => 'setStrategyId',
+        'strategyType' => 'setStrategyType',
+        'preventedMatchId' => 'setPreventedMatchId',
+        'preventedQuantity' => 'setPreventedQuantity',
+        'trailingTime' => 'setTrailingTime',
+        'pegPriceType' => 'setPegPriceType',
+        'pegOffsetType' => 'setPegOffsetType',
+        'pegOffsetValue' => 'setPegOffsetValue',
+        'peggedPrice' => 'setPeggedPrice',
+        'expiryReason' => 'setExpiryReason',
     ];
 
     /**
@@ -226,6 +291,19 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
         'workingFloor' => 'getWorkingFloor',
         'selfTradePreventionMode' => 'getSelfTradePreventionMode',
         'usedSor' => 'getUsedSor',
+        'stopPrice' => 'getStopPrice',
+        'trailingDelta' => 'getTrailingDelta',
+        'icebergQty' => 'getIcebergQty',
+        'strategyId' => 'getStrategyId',
+        'strategyType' => 'getStrategyType',
+        'preventedMatchId' => 'getPreventedMatchId',
+        'preventedQuantity' => 'getPreventedQuantity',
+        'trailingTime' => 'getTrailingTime',
+        'pegPriceType' => 'getPegPriceType',
+        'pegOffsetType' => 'getPegOffsetType',
+        'pegOffsetValue' => 'getPegOffsetValue',
+        'peggedPrice' => 'getPeggedPrice',
+        'expiryReason' => 'getExpiryReason',
     ];
 
     /**
@@ -262,6 +340,19 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
         $this->setIfExists('workingFloor', $data ?? [], null);
         $this->setIfExists('selfTradePreventionMode', $data ?? [], null);
         $this->setIfExists('usedSor', $data ?? [], null);
+        $this->setIfExists('stopPrice', $data ?? [], null);
+        $this->setIfExists('trailingDelta', $data ?? [], null);
+        $this->setIfExists('icebergQty', $data ?? [], null);
+        $this->setIfExists('strategyId', $data ?? [], null);
+        $this->setIfExists('strategyType', $data ?? [], null);
+        $this->setIfExists('preventedMatchId', $data ?? [], null);
+        $this->setIfExists('preventedQuantity', $data ?? [], null);
+        $this->setIfExists('trailingTime', $data ?? [], null);
+        $this->setIfExists('pegPriceType', $data ?? [], null);
+        $this->setIfExists('pegOffsetType', $data ?? [], null);
+        $this->setIfExists('pegOffsetValue', $data ?? [], null);
+        $this->setIfExists('peggedPrice', $data ?? [], null);
+        $this->setIfExists('expiryReason', $data ?? [], null);
     }
 
     /**
@@ -901,6 +992,357 @@ class SorOrderResponse implements ModelInterface, \ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable usedSor cannot be null');
         }
         $this->container['usedSor'] = $usedSor;
+
+        return $this;
+    }
+
+    /**
+     * Gets stopPrice.
+     *
+     * @return null|string
+     */
+    public function getStopPrice()
+    {
+        return $this->container['stopPrice'];
+    }
+
+    /**
+     * Sets stopPrice.
+     *
+     * @param null|string $stopPrice appears for STOP_LOSS, TAKE_PROFIT, STOP_LOSS_LIMIT, and TAKE_PROFIT_LIMIT orders
+     *
+     * @return self
+     */
+    public function setStopPrice($stopPrice)
+    {
+        if (is_null($stopPrice)) {
+            throw new \InvalidArgumentException('non-nullable stopPrice cannot be null');
+        }
+        $this->container['stopPrice'] = $stopPrice;
+
+        return $this;
+    }
+
+    /**
+     * Gets trailingDelta.
+     *
+     * @return null|int
+     */
+    public function getTrailingDelta()
+    {
+        return $this->container['trailingDelta'];
+    }
+
+    /**
+     * Sets trailingDelta.
+     *
+     * @param null|int $trailingDelta delta price change required before order activation
+     *
+     * @return self
+     */
+    public function setTrailingDelta($trailingDelta)
+    {
+        if (is_null($trailingDelta)) {
+            throw new \InvalidArgumentException('non-nullable trailingDelta cannot be null');
+        }
+        $this->container['trailingDelta'] = $trailingDelta;
+
+        return $this;
+    }
+
+    /**
+     * Gets icebergQty.
+     *
+     * @return null|string
+     */
+    public function getIcebergQty()
+    {
+        return $this->container['icebergQty'];
+    }
+
+    /**
+     * Sets icebergQty.
+     *
+     * @param null|string $icebergQty appears only if the parameter icebergQty was sent in the request
+     *
+     * @return self
+     */
+    public function setIcebergQty($icebergQty)
+    {
+        if (is_null($icebergQty)) {
+            throw new \InvalidArgumentException('non-nullable icebergQty cannot be null');
+        }
+        $this->container['icebergQty'] = $icebergQty;
+
+        return $this;
+    }
+
+    /**
+     * Gets strategyId.
+     *
+     * @return null|int
+     */
+    public function getStrategyId()
+    {
+        return $this->container['strategyId'];
+    }
+
+    /**
+     * Sets strategyId.
+     *
+     * @param null|int $strategyId appears only if the strategyId parameter was provided upon order placement
+     *
+     * @return self
+     */
+    public function setStrategyId($strategyId)
+    {
+        if (is_null($strategyId)) {
+            throw new \InvalidArgumentException('non-nullable strategyId cannot be null');
+        }
+        $this->container['strategyId'] = $strategyId;
+
+        return $this;
+    }
+
+    /**
+     * Gets strategyType.
+     *
+     * @return null|int
+     */
+    public function getStrategyType()
+    {
+        return $this->container['strategyType'];
+    }
+
+    /**
+     * Sets strategyType.
+     *
+     * @param null|int $strategyType appears only if the strategyType parameter was provided upon order placement
+     *
+     * @return self
+     */
+    public function setStrategyType($strategyType)
+    {
+        if (is_null($strategyType)) {
+            throw new \InvalidArgumentException('non-nullable strategyType cannot be null');
+        }
+        $this->container['strategyType'] = $strategyType;
+
+        return $this;
+    }
+
+    /**
+     * Gets preventedMatchId.
+     *
+     * @return null|int
+     */
+    public function getPreventedMatchId()
+    {
+        return $this->container['preventedMatchId'];
+    }
+
+    /**
+     * Sets preventedMatchId.
+     *
+     * @param null|int $preventedMatchId appears only if the order expired due to STP
+     *
+     * @return self
+     */
+    public function setPreventedMatchId($preventedMatchId)
+    {
+        if (is_null($preventedMatchId)) {
+            throw new \InvalidArgumentException('non-nullable preventedMatchId cannot be null');
+        }
+        $this->container['preventedMatchId'] = $preventedMatchId;
+
+        return $this;
+    }
+
+    /**
+     * Gets preventedQuantity.
+     *
+     * @return null|string
+     */
+    public function getPreventedQuantity()
+    {
+        return $this->container['preventedQuantity'];
+    }
+
+    /**
+     * Sets preventedQuantity.
+     *
+     * @param null|string $preventedQuantity order quantity that expired due to STP
+     *
+     * @return self
+     */
+    public function setPreventedQuantity($preventedQuantity)
+    {
+        if (is_null($preventedQuantity)) {
+            throw new \InvalidArgumentException('non-nullable preventedQuantity cannot be null');
+        }
+        $this->container['preventedQuantity'] = $preventedQuantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets trailingTime.
+     *
+     * @return null|int
+     */
+    public function getTrailingTime()
+    {
+        return $this->container['trailingTime'];
+    }
+
+    /**
+     * Sets trailingTime.
+     *
+     * @param null|int $trailingTime time when the trailing order is now active and tracking price changes
+     *
+     * @return self
+     */
+    public function setTrailingTime($trailingTime)
+    {
+        if (is_null($trailingTime)) {
+            throw new \InvalidArgumentException('non-nullable trailingTime cannot be null');
+        }
+        $this->container['trailingTime'] = $trailingTime;
+
+        return $this;
+    }
+
+    /**
+     * Gets pegPriceType.
+     *
+     * @return null|string
+     */
+    public function getPegPriceType()
+    {
+        return $this->container['pegPriceType'];
+    }
+
+    /**
+     * Sets pegPriceType.
+     *
+     * @param null|string $pegPriceType Price peg type. Only for pegged orders.
+     *
+     * @return self
+     */
+    public function setPegPriceType($pegPriceType)
+    {
+        if (is_null($pegPriceType)) {
+            throw new \InvalidArgumentException('non-nullable pegPriceType cannot be null');
+        }
+        $this->container['pegPriceType'] = $pegPriceType;
+
+        return $this;
+    }
+
+    /**
+     * Gets pegOffsetType.
+     *
+     * @return null|string
+     */
+    public function getPegOffsetType()
+    {
+        return $this->container['pegOffsetType'];
+    }
+
+    /**
+     * Sets pegOffsetType.
+     *
+     * @param null|string $pegOffsetType Price peg offset type. Only for pegged orders, if requested.
+     *
+     * @return self
+     */
+    public function setPegOffsetType($pegOffsetType)
+    {
+        if (is_null($pegOffsetType)) {
+            throw new \InvalidArgumentException('non-nullable pegOffsetType cannot be null');
+        }
+        $this->container['pegOffsetType'] = $pegOffsetType;
+
+        return $this;
+    }
+
+    /**
+     * Gets pegOffsetValue.
+     *
+     * @return null|int
+     */
+    public function getPegOffsetValue()
+    {
+        return $this->container['pegOffsetValue'];
+    }
+
+    /**
+     * Sets pegOffsetValue.
+     *
+     * @param null|int $pegOffsetValue Price peg offset value. Only for pegged orders, if requested.
+     *
+     * @return self
+     */
+    public function setPegOffsetValue($pegOffsetValue)
+    {
+        if (is_null($pegOffsetValue)) {
+            throw new \InvalidArgumentException('non-nullable pegOffsetValue cannot be null');
+        }
+        $this->container['pegOffsetValue'] = $pegOffsetValue;
+
+        return $this;
+    }
+
+    /**
+     * Gets peggedPrice.
+     *
+     * @return null|string
+     */
+    public function getPeggedPrice()
+    {
+        return $this->container['peggedPrice'];
+    }
+
+    /**
+     * Sets peggedPrice.
+     *
+     * @param null|string $peggedPrice Current price order is pegged at. Only for pegged orders, once determined.
+     *
+     * @return self
+     */
+    public function setPeggedPrice($peggedPrice)
+    {
+        if (is_null($peggedPrice)) {
+            throw new \InvalidArgumentException('non-nullable peggedPrice cannot be null');
+        }
+        $this->container['peggedPrice'] = $peggedPrice;
+
+        return $this;
+    }
+
+    /**
+     * Gets expiryReason.
+     *
+     * @return null|string
+     */
+    public function getExpiryReason()
+    {
+        return $this->container['expiryReason'];
+    }
+
+    /**
+     * Sets expiryReason.
+     *
+     * @param null|string $expiryReason Cause of the order's expiration. Appears when an order has expired.
+     *
+     * @return self
+     */
+    public function setExpiryReason($expiryReason)
+    {
+        if (is_null($expiryReason)) {
+            throw new \InvalidArgumentException('non-nullable expiryReason cannot be null');
+        }
+        $this->container['expiryReason'] = $expiryReason;
 
         return $this;
     }

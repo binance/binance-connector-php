@@ -1,5 +1,48 @@
 # Changelog
 
+## 9.0.0 - 2026-11-30
+
+**Derivatives Trading COIN Futures**
+
+### Added (8)
+
+#### REST API
+
+- `cancelAlgoOrder()` (`DELETE /dapi/v1/algoOrder`)
+- `cancelAllAlgoOpenOrders()` (`DELETE /dapi/v1/algoOpenOrders`)
+- `currentAllAlgoOpenOrders()` (`GET /dapi/v1/openAlgoOrders`)
+- `newAlgoOrder()` (`POST /dapi/v1/algoOrder`)
+- `queryAlgoOrder()` (`GET /dapi/v1/algoOrder`)
+- `queryAllAlgoOrders()` (`GET /dapi/v1/allAlgoOrders`)
+
+#### WebSocket API
+
+- `cancelAlgoOrder()` (`algoOrder.cancel` method)
+- `newAlgoOrder()` (`algoOrder.place` method)
+
+### Changed (12)
+
+#### REST API
+
+- Added response schema `newAlgoOrderResponse`
+- Added response schema `queryAlgoOrderResponse`
+- Added response schema `currentAllAlgoOpenOrdersResponse`
+- Added response schema `cancelAllAlgoOpenOrdersResponse`
+- Added response schema `queryAllAlgoOrdersResponse`
+- Added response schema `cancelAlgoOrderResponse`
+
+#### WebSocket API
+
+- Added response schema `newAlgoOrderResponse`
+- Added response schema `cancelAlgoOrderResponse`
+
+#### WebSocket Streams
+
+- Added response schema `conditionalOrderTriggerReject`
+- Added response schema `algoUpdate`
+- Modified response schema `UserDataStreamEventsResponse`:
+  - oneOf added 2 schema(s)
+
 ## 8.0.0 - 2026-10-28
 
 **Derivatives Trading COIN Futures**

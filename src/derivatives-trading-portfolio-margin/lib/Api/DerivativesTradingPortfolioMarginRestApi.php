@@ -8,10 +8,12 @@ use Binance\Client\DerivativesTradingPortfolioMargin\Model\Archived;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\AutoCloseType;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\BnbTransferRequest;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\BnbTransferResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelAllCmAlgoOpenOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelAllCmOpenConditionalOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelAllCmOpenOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelAllUmAlgoOpenOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelAllUmOpenOrdersResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelCmAlgoOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelCmConditionalOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelCmOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\CancelMarginAccountAllOpenOrdersOnASymbolResponse;
@@ -41,7 +43,13 @@ use Binance\Client\DerivativesTradingPortfolioMargin\Model\FuturesTradfiPerpsCon
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetAutoRepayFuturesStatusResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetCmAccountDetailResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetCmCurrentPositionModeResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetCmFuturesOrderDownloadLinkByIdResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetCmFuturesTradeDownloadLinkByIdResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetCmFuturesTransactionDownloadLinkByIdResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetCmIncomeHistoryResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetDownloadIdForCmFuturesOrderHistoryResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetDownloadIdForCmFuturesTradeHistoryResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetDownloadIdForCmFuturesTransactionHistoryResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetDownloadIdForUmFuturesOrderHistoryResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetDownloadIdForUmFuturesTradeHistoryResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\GetDownloadIdForUmFuturesTransactionHistoryResponse;
@@ -71,6 +79,8 @@ use Binance\Client\DerivativesTradingPortfolioMargin\Model\ModifyCmOrderRequest;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\ModifyCmOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\ModifyUmOrderRequest;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\ModifyUmOrderResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\NewCmAlgoOrderRequest;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\NewCmAlgoOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\NewCmConditionalOrderRequest;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\NewCmConditionalOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\NewCmOrderRequest;
@@ -84,16 +94,19 @@ use Binance\Client\DerivativesTradingPortfolioMargin\Model\NewUmOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\PortfolioMarginUmTradingQuantitativeRulesIndicatorsResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllCmConditionalOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllCmOrdersResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllCurrentCmOpenAlgoOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllCurrentCmOpenConditionalOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllCurrentCmOpenOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllCurrentUmOpenAlgoOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllCurrentUmOpenOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllMarginAccountOrdersResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryAllUmOrdersResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCmAlgoOrderHistoryResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCmConditionalOrderHistoryResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCmModifyOrderHistoryResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCmOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCmPositionInformationResponse;
+use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCurrentCmOpenAlgoOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCurrentCmOpenConditionalOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCurrentCmOpenOrderResponse;
 use Binance\Client\DerivativesTradingPortfolioMargin\Model\QueryCurrentMarginOpenOrderResponse;
@@ -402,6 +415,60 @@ class DerivativesTradingPortfolioMarginRestApi
     }
 
     /**
+     * Operation getCmFuturesOrderDownloadLinkById.
+     *
+     * Get CM Futures Order Download Link by Id (USER_DATA)
+     *
+     * @param string   $downloadId get by download id api (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<GetCmFuturesOrderDownloadLinkByIdResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getCmFuturesOrderDownloadLinkById($downloadId, $recvWindow = null): ApiResponse
+    {
+        return $this->accountApi->getCmFuturesOrderDownloadLinkById($downloadId, $recvWindow);
+    }
+
+    /**
+     * Operation getCmFuturesTradeDownloadLinkById.
+     *
+     * Get CM Futures Trade Download Link by Id (USER_DATA)
+     *
+     * @param string   $downloadId get by download id api (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<GetCmFuturesTradeDownloadLinkByIdResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getCmFuturesTradeDownloadLinkById($downloadId, $recvWindow = null): ApiResponse
+    {
+        return $this->accountApi->getCmFuturesTradeDownloadLinkById($downloadId, $recvWindow);
+    }
+
+    /**
+     * Operation getCmFuturesTransactionDownloadLinkById.
+     *
+     * Get CM Futures Transaction Download Link by Id (USER_DATA)
+     *
+     * @param string   $downloadId get by download id api (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<GetCmFuturesTransactionDownloadLinkByIdResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getCmFuturesTransactionDownloadLinkById($downloadId, $recvWindow = null): ApiResponse
+    {
+        return $this->accountApi->getCmFuturesTransactionDownloadLinkById($downloadId, $recvWindow);
+    }
+
+    /**
      * Operation getCmIncomeHistory.
      *
      * Get CM Income History (USER_DATA)
@@ -421,6 +488,63 @@ class DerivativesTradingPortfolioMarginRestApi
     public function getCmIncomeHistory($symbol = null, $incomeType = null, $startTime = null, $endTime = null, $limit = null, $recvWindow = null): ApiResponse
     {
         return $this->accountApi->getCmIncomeHistory($symbol, $incomeType, $startTime, $endTime, $limit, $recvWindow);
+    }
+
+    /**
+     * Operation getDownloadIdForCmFuturesOrderHistory.
+     *
+     * Get Download Id For CM Futures Order History (USER_DATA)
+     *
+     * @param int      $startTime  Timestamp in ms (required)
+     * @param int      $endTime    Timestamp in ms (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<GetDownloadIdForCmFuturesOrderHistoryResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getDownloadIdForCmFuturesOrderHistory($startTime, $endTime, $recvWindow = null): ApiResponse
+    {
+        return $this->accountApi->getDownloadIdForCmFuturesOrderHistory($startTime, $endTime, $recvWindow);
+    }
+
+    /**
+     * Operation getDownloadIdForCmFuturesTradeHistory.
+     *
+     * Get Download Id For CM Futures Trade History (USER_DATA)
+     *
+     * @param int      $startTime  Timestamp in ms (required)
+     * @param int      $endTime    Timestamp in ms (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<GetDownloadIdForCmFuturesTradeHistoryResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getDownloadIdForCmFuturesTradeHistory($startTime, $endTime, $recvWindow = null): ApiResponse
+    {
+        return $this->accountApi->getDownloadIdForCmFuturesTradeHistory($startTime, $endTime, $recvWindow);
+    }
+
+    /**
+     * Operation getDownloadIdForCmFuturesTransactionHistory.
+     *
+     * Get Download Id For CM Futures Transaction History (USER_DATA)
+     *
+     * @param int      $startTime  Timestamp in ms (required)
+     * @param int      $endTime    Timestamp in ms (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<GetDownloadIdForCmFuturesTransactionHistoryResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function getDownloadIdForCmFuturesTransactionHistory($startTime, $endTime, $recvWindow = null): ApiResponse
+    {
+        return $this->accountApi->getDownloadIdForCmFuturesTransactionHistory($startTime, $endTime, $recvWindow);
     }
 
     /**
@@ -946,6 +1070,24 @@ class DerivativesTradingPortfolioMarginRestApi
     }
 
     /**
+     * Operation cancelAllCmAlgoOpenOrders.
+     *
+     * Cancel All CM Algo Open Orders (TRADE)
+     *
+     * @param string   $symbol     Symbol (required)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<CancelAllCmAlgoOpenOrdersResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function cancelAllCmAlgoOpenOrders($symbol, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->cancelAllCmAlgoOpenOrders($symbol, $recvWindow);
+    }
+
+    /**
      * Operation cancelAllCmOpenConditionalOrders.
      *
      * Cancel All CM Open Conditional Orders (TRADE)
@@ -1015,6 +1157,25 @@ class DerivativesTradingPortfolioMarginRestApi
     public function cancelAllUmOpenOrders($symbol, $recvWindow = null): ApiResponse
     {
         return $this->tradeApi->cancelAllUmOpenOrders($symbol, $recvWindow);
+    }
+
+    /**
+     * Operation cancelCmAlgoOrder.
+     *
+     * Cancel CM Algo Order (TRADE)
+     *
+     * @param null|int    $algoId       Algo order ID (optional)
+     * @param null|string $clientAlgoId Client algo order ID (optional)
+     * @param null|int    $recvWindow   recvWindow (optional)
+     *
+     * @return ApiResponse<CancelCmAlgoOrderResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function cancelCmAlgoOrder($algoId = null, $clientAlgoId = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->cancelCmAlgoOrder($algoId, $clientAlgoId, $recvWindow);
     }
 
     /**
@@ -1357,6 +1518,23 @@ class DerivativesTradingPortfolioMarginRestApi
     }
 
     /**
+     * Operation newCmAlgoOrder.
+     *
+     * New CM Algo Order (TRADE)
+     *
+     * @param NewCmAlgoOrderRequest $newCmAlgoOrderRequest newCmAlgoOrderRequest (required)
+     *
+     * @return ApiResponse<NewCmAlgoOrderResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function newCmAlgoOrder($newCmAlgoOrderRequest): ApiResponse
+    {
+        return $this->tradeApi->newCmAlgoOrder($newCmAlgoOrderRequest);
+    }
+
+    /**
      * Operation newCmConditionalOrder.
      *
      * New CM Conditional Order (TRADE)
@@ -1487,6 +1665,26 @@ class DerivativesTradingPortfolioMarginRestApi
     }
 
     /**
+     * Operation queryAllCurrentCmOpenAlgoOrders.
+     *
+     * Query All Current CM Open Algo Orders (USER_DATA)
+     *
+     * @param null|string $algoType   algoType (optional)
+     * @param null|string $symbol     symbol (optional)
+     * @param null|int    $algoId     algoId (optional)
+     * @param null|int    $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<QueryAllCurrentCmOpenAlgoOrdersResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function queryAllCurrentCmOpenAlgoOrders($algoType = null, $symbol = null, $algoId = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->queryAllCurrentCmOpenAlgoOrders($algoType, $symbol, $algoId, $recvWindow);
+    }
+
+    /**
      * Operation queryAllCurrentCmOpenConditionalOrders.
      *
      * Query All Current CM Open Conditional Orders (USER_DATA)
@@ -1606,6 +1804,28 @@ class DerivativesTradingPortfolioMarginRestApi
     }
 
     /**
+     * Operation queryCmAlgoOrderHistory.
+     *
+     * Query CM Algo Order History (USER_DATA)
+     *
+     * @param string   $symbol     symbol (required)
+     * @param null|int $algoId     Only return orders &gt;&#x3D; this algoId (optional)
+     * @param null|int $startTime  startTime (optional)
+     * @param null|int $endTime    endTime (optional)
+     * @param null|int $limit      Default 500; max 1000 (optional)
+     * @param null|int $recvWindow recvWindow (optional)
+     *
+     * @return ApiResponse<QueryCmAlgoOrderHistoryResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function queryCmAlgoOrderHistory($symbol, $algoId = null, $startTime = null, $endTime = null, $limit = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->queryCmAlgoOrderHistory($symbol, $algoId, $startTime, $endTime, $limit, $recvWindow);
+    }
+
+    /**
      * Operation queryCmConditionalOrderHistory.
      *
      * Query CM Conditional Order History (USER_DATA)
@@ -1666,6 +1886,25 @@ class DerivativesTradingPortfolioMarginRestApi
     public function queryCmOrder($symbol, $orderId = null, $origClientOrderId = null, $recvWindow = null): ApiResponse
     {
         return $this->tradeApi->queryCmOrder($symbol, $orderId, $origClientOrderId, $recvWindow);
+    }
+
+    /**
+     * Operation queryCurrentCmOpenAlgoOrder.
+     *
+     * Query Current CM Open Algo Order (USER_DATA)
+     *
+     * @param null|int    $algoId       Algo order ID (optional)
+     * @param null|string $clientAlgoId Client algo order ID (optional)
+     * @param null|int    $recvWindow   recvWindow (optional)
+     *
+     * @return ApiResponse<QueryCurrentCmOpenAlgoOrderResponse>
+     *
+     * @throws ApiException              on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     */
+    public function queryCurrentCmOpenAlgoOrder($algoId = null, $clientAlgoId = null, $recvWindow = null): ApiResponse
+    {
+        return $this->tradeApi->queryCurrentCmOpenAlgoOrder($algoId, $clientAlgoId, $recvWindow);
     }
 
     /**

@@ -860,7 +860,7 @@ class CurrentAllAlgoOpenOrdersResponseInner implements ModelInterface, \ArrayAcc
     /**
      * Sets icebergQuantity.
      *
-     * @param null|string $icebergQuantity icebergQuantity
+     * @param null|string $icebergQuantity reserved field, ignore
      *
      * @return self
      */

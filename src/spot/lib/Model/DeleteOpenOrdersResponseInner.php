@@ -60,10 +60,17 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
      * @var string[]
      */
     protected static $openAPITypes = [
+        'orderListId' => 'int',
+        'contingencyType' => 'string',
+        'listStatusType' => 'string',
+        'listOrderStatus' => 'string',
+        'listClientOrderId' => 'string',
+        'transactionTime' => 'int',
         'symbol' => 'string',
+        'orders' => '\Binance\Client\Spot\Model\DeleteOpenOrdersResponseInnerOrdersInner[]',
+        'orderReports' => '\Binance\Client\Spot\Model\DeleteOpenOrdersResponseInnerOrderReportsInner[]',
         'origClientOrderId' => 'string',
         'orderId' => 'int',
-        'orderListId' => 'int',
         'clientOrderId' => 'string',
         'transactTime' => 'int',
         'price' => 'string',
@@ -75,7 +82,22 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
         'timeInForce' => 'string',
         'type' => 'string',
         'side' => 'string',
+        'stopPrice' => 'string',
+        'trailingDelta' => 'int',
+        'trailingTime' => 'int',
+        'icebergQty' => 'string',
+        'strategyId' => 'int',
+        'strategyType' => 'int',
         'selfTradePreventionMode' => 'string',
+        'preventedMatchId' => 'int',
+        'preventedQuantity' => 'string',
+        'usedSor' => 'bool',
+        'workingFloor' => 'string',
+        'pegPriceType' => 'string',
+        'pegOffsetType' => 'string',
+        'pegOffsetValue' => 'int',
+        'peggedPrice' => 'string',
+        'expiryReason' => 'string',
     ];
 
     /**
@@ -88,10 +110,17 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'orderListId' => 'int64',
+        'contingencyType' => null,
+        'listStatusType' => null,
+        'listOrderStatus' => null,
+        'listClientOrderId' => null,
+        'transactionTime' => 'int64',
         'symbol' => null,
+        'orders' => null,
+        'orderReports' => null,
         'origClientOrderId' => null,
         'orderId' => 'int64',
-        'orderListId' => 'int64',
         'clientOrderId' => null,
         'transactTime' => 'int64',
         'price' => null,
@@ -103,7 +132,22 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
         'timeInForce' => null,
         'type' => null,
         'side' => null,
+        'stopPrice' => null,
+        'trailingDelta' => 'int64',
+        'trailingTime' => 'int64',
+        'icebergQty' => null,
+        'strategyId' => 'int64',
+        'strategyType' => 'int64',
         'selfTradePreventionMode' => null,
+        'preventedMatchId' => 'int64',
+        'preventedQuantity' => null,
+        'usedSor' => null,
+        'workingFloor' => null,
+        'pegPriceType' => null,
+        'pegOffsetType' => null,
+        'pegOffsetValue' => 'int64',
+        'peggedPrice' => null,
+        'expiryReason' => null,
     ];
 
     /**
@@ -112,10 +156,17 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
      * @var bool[]
      */
     protected static array $openAPINullables = [
+        'orderListId' => false,
+        'contingencyType' => false,
+        'listStatusType' => false,
+        'listOrderStatus' => false,
+        'listClientOrderId' => false,
+        'transactionTime' => false,
         'symbol' => false,
+        'orders' => false,
+        'orderReports' => false,
         'origClientOrderId' => false,
         'orderId' => false,
-        'orderListId' => false,
         'clientOrderId' => false,
         'transactTime' => false,
         'price' => false,
@@ -127,7 +178,22 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
         'timeInForce' => false,
         'type' => false,
         'side' => false,
+        'stopPrice' => false,
+        'trailingDelta' => false,
+        'trailingTime' => false,
+        'icebergQty' => false,
+        'strategyId' => false,
+        'strategyType' => false,
         'selfTradePreventionMode' => false,
+        'preventedMatchId' => false,
+        'preventedQuantity' => false,
+        'usedSor' => false,
+        'workingFloor' => false,
+        'pegPriceType' => false,
+        'pegOffsetType' => false,
+        'pegOffsetValue' => false,
+        'peggedPrice' => false,
+        'expiryReason' => false,
     ];
 
     /**
@@ -144,10 +210,17 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
      * @var string[]
      */
     protected static $attributeMap = [
+        'orderListId' => 'orderListId',
+        'contingencyType' => 'contingencyType',
+        'listStatusType' => 'listStatusType',
+        'listOrderStatus' => 'listOrderStatus',
+        'listClientOrderId' => 'listClientOrderId',
+        'transactionTime' => 'transactionTime',
         'symbol' => 'symbol',
+        'orders' => 'orders',
+        'orderReports' => 'orderReports',
         'origClientOrderId' => 'origClientOrderId',
         'orderId' => 'orderId',
-        'orderListId' => 'orderListId',
         'clientOrderId' => 'clientOrderId',
         'transactTime' => 'transactTime',
         'price' => 'price',
@@ -159,7 +232,22 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
         'timeInForce' => 'timeInForce',
         'type' => 'type',
         'side' => 'side',
+        'stopPrice' => 'stopPrice',
+        'trailingDelta' => 'trailingDelta',
+        'trailingTime' => 'trailingTime',
+        'icebergQty' => 'icebergQty',
+        'strategyId' => 'strategyId',
+        'strategyType' => 'strategyType',
         'selfTradePreventionMode' => 'selfTradePreventionMode',
+        'preventedMatchId' => 'preventedMatchId',
+        'preventedQuantity' => 'preventedQuantity',
+        'usedSor' => 'usedSor',
+        'workingFloor' => 'workingFloor',
+        'pegPriceType' => 'pegPriceType',
+        'pegOffsetType' => 'pegOffsetType',
+        'pegOffsetValue' => 'pegOffsetValue',
+        'peggedPrice' => 'peggedPrice',
+        'expiryReason' => 'expiryReason',
     ];
 
     /**
@@ -168,10 +256,17 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
      * @var string[]
      */
     protected static $setters = [
+        'orderListId' => 'setOrderListId',
+        'contingencyType' => 'setContingencyType',
+        'listStatusType' => 'setListStatusType',
+        'listOrderStatus' => 'setListOrderStatus',
+        'listClientOrderId' => 'setListClientOrderId',
+        'transactionTime' => 'setTransactionTime',
         'symbol' => 'setSymbol',
+        'orders' => 'setOrders',
+        'orderReports' => 'setOrderReports',
         'origClientOrderId' => 'setOrigClientOrderId',
         'orderId' => 'setOrderId',
-        'orderListId' => 'setOrderListId',
         'clientOrderId' => 'setClientOrderId',
         'transactTime' => 'setTransactTime',
         'price' => 'setPrice',
@@ -183,7 +278,22 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
         'timeInForce' => 'setTimeInForce',
         'type' => 'setType',
         'side' => 'setSide',
+        'stopPrice' => 'setStopPrice',
+        'trailingDelta' => 'setTrailingDelta',
+        'trailingTime' => 'setTrailingTime',
+        'icebergQty' => 'setIcebergQty',
+        'strategyId' => 'setStrategyId',
+        'strategyType' => 'setStrategyType',
         'selfTradePreventionMode' => 'setSelfTradePreventionMode',
+        'preventedMatchId' => 'setPreventedMatchId',
+        'preventedQuantity' => 'setPreventedQuantity',
+        'usedSor' => 'setUsedSor',
+        'workingFloor' => 'setWorkingFloor',
+        'pegPriceType' => 'setPegPriceType',
+        'pegOffsetType' => 'setPegOffsetType',
+        'pegOffsetValue' => 'setPegOffsetValue',
+        'peggedPrice' => 'setPeggedPrice',
+        'expiryReason' => 'setExpiryReason',
     ];
 
     /**
@@ -192,10 +302,17 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
      * @var string[]
      */
     protected static $getters = [
+        'orderListId' => 'getOrderListId',
+        'contingencyType' => 'getContingencyType',
+        'listStatusType' => 'getListStatusType',
+        'listOrderStatus' => 'getListOrderStatus',
+        'listClientOrderId' => 'getListClientOrderId',
+        'transactionTime' => 'getTransactionTime',
         'symbol' => 'getSymbol',
+        'orders' => 'getOrders',
+        'orderReports' => 'getOrderReports',
         'origClientOrderId' => 'getOrigClientOrderId',
         'orderId' => 'getOrderId',
-        'orderListId' => 'getOrderListId',
         'clientOrderId' => 'getClientOrderId',
         'transactTime' => 'getTransactTime',
         'price' => 'getPrice',
@@ -207,7 +324,22 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
         'timeInForce' => 'getTimeInForce',
         'type' => 'getType',
         'side' => 'getSide',
+        'stopPrice' => 'getStopPrice',
+        'trailingDelta' => 'getTrailingDelta',
+        'trailingTime' => 'getTrailingTime',
+        'icebergQty' => 'getIcebergQty',
+        'strategyId' => 'getStrategyId',
+        'strategyType' => 'getStrategyType',
         'selfTradePreventionMode' => 'getSelfTradePreventionMode',
+        'preventedMatchId' => 'getPreventedMatchId',
+        'preventedQuantity' => 'getPreventedQuantity',
+        'usedSor' => 'getUsedSor',
+        'workingFloor' => 'getWorkingFloor',
+        'pegPriceType' => 'getPegPriceType',
+        'pegOffsetType' => 'getPegOffsetType',
+        'pegOffsetValue' => 'getPegOffsetValue',
+        'peggedPrice' => 'getPeggedPrice',
+        'expiryReason' => 'getExpiryReason',
     ];
 
     /**
@@ -225,10 +357,17 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('orderListId', $data ?? [], null);
+        $this->setIfExists('contingencyType', $data ?? [], null);
+        $this->setIfExists('listStatusType', $data ?? [], null);
+        $this->setIfExists('listOrderStatus', $data ?? [], null);
+        $this->setIfExists('listClientOrderId', $data ?? [], null);
+        $this->setIfExists('transactionTime', $data ?? [], null);
         $this->setIfExists('symbol', $data ?? [], null);
+        $this->setIfExists('orders', $data ?? [], null);
+        $this->setIfExists('orderReports', $data ?? [], null);
         $this->setIfExists('origClientOrderId', $data ?? [], null);
         $this->setIfExists('orderId', $data ?? [], null);
-        $this->setIfExists('orderListId', $data ?? [], null);
         $this->setIfExists('clientOrderId', $data ?? [], null);
         $this->setIfExists('transactTime', $data ?? [], null);
         $this->setIfExists('price', $data ?? [], null);
@@ -240,7 +379,22 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
         $this->setIfExists('timeInForce', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('side', $data ?? [], null);
+        $this->setIfExists('stopPrice', $data ?? [], null);
+        $this->setIfExists('trailingDelta', $data ?? [], null);
+        $this->setIfExists('trailingTime', $data ?? [], null);
+        $this->setIfExists('icebergQty', $data ?? [], null);
+        $this->setIfExists('strategyId', $data ?? [], null);
+        $this->setIfExists('strategyType', $data ?? [], null);
         $this->setIfExists('selfTradePreventionMode', $data ?? [], null);
+        $this->setIfExists('preventedMatchId', $data ?? [], null);
+        $this->setIfExists('preventedQuantity', $data ?? [], null);
+        $this->setIfExists('usedSor', $data ?? [], null);
+        $this->setIfExists('workingFloor', $data ?? [], null);
+        $this->setIfExists('pegPriceType', $data ?? [], null);
+        $this->setIfExists('pegOffsetType', $data ?? [], null);
+        $this->setIfExists('pegOffsetValue', $data ?? [], null);
+        $this->setIfExists('peggedPrice', $data ?? [], null);
+        $this->setIfExists('expiryReason', $data ?? [], null);
     }
 
     /**
@@ -372,6 +526,168 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
     }
 
     /**
+     * Gets orderListId.
+     *
+     * @return null|int
+     */
+    public function getOrderListId()
+    {
+        return $this->container['orderListId'];
+    }
+
+    /**
+     * Sets orderListId.
+     *
+     * @param null|int $orderListId orderListId
+     *
+     * @return self
+     */
+    public function setOrderListId($orderListId)
+    {
+        if (is_null($orderListId)) {
+            throw new \InvalidArgumentException('non-nullable orderListId cannot be null');
+        }
+        $this->container['orderListId'] = $orderListId;
+
+        return $this;
+    }
+
+    /**
+     * Gets contingencyType.
+     *
+     * @return null|string
+     */
+    public function getContingencyType()
+    {
+        return $this->container['contingencyType'];
+    }
+
+    /**
+     * Sets contingencyType.
+     *
+     * @param null|string $contingencyType contingencyType
+     *
+     * @return self
+     */
+    public function setContingencyType($contingencyType)
+    {
+        if (is_null($contingencyType)) {
+            throw new \InvalidArgumentException('non-nullable contingencyType cannot be null');
+        }
+        $this->container['contingencyType'] = $contingencyType;
+
+        return $this;
+    }
+
+    /**
+     * Gets listStatusType.
+     *
+     * @return null|string
+     */
+    public function getListStatusType()
+    {
+        return $this->container['listStatusType'];
+    }
+
+    /**
+     * Sets listStatusType.
+     *
+     * @param null|string $listStatusType listStatusType
+     *
+     * @return self
+     */
+    public function setListStatusType($listStatusType)
+    {
+        if (is_null($listStatusType)) {
+            throw new \InvalidArgumentException('non-nullable listStatusType cannot be null');
+        }
+        $this->container['listStatusType'] = $listStatusType;
+
+        return $this;
+    }
+
+    /**
+     * Gets listOrderStatus.
+     *
+     * @return null|string
+     */
+    public function getListOrderStatus()
+    {
+        return $this->container['listOrderStatus'];
+    }
+
+    /**
+     * Sets listOrderStatus.
+     *
+     * @param null|string $listOrderStatus listOrderStatus
+     *
+     * @return self
+     */
+    public function setListOrderStatus($listOrderStatus)
+    {
+        if (is_null($listOrderStatus)) {
+            throw new \InvalidArgumentException('non-nullable listOrderStatus cannot be null');
+        }
+        $this->container['listOrderStatus'] = $listOrderStatus;
+
+        return $this;
+    }
+
+    /**
+     * Gets listClientOrderId.
+     *
+     * @return null|string
+     */
+    public function getListClientOrderId()
+    {
+        return $this->container['listClientOrderId'];
+    }
+
+    /**
+     * Sets listClientOrderId.
+     *
+     * @param null|string $listClientOrderId listClientOrderId
+     *
+     * @return self
+     */
+    public function setListClientOrderId($listClientOrderId)
+    {
+        if (is_null($listClientOrderId)) {
+            throw new \InvalidArgumentException('non-nullable listClientOrderId cannot be null');
+        }
+        $this->container['listClientOrderId'] = $listClientOrderId;
+
+        return $this;
+    }
+
+    /**
+     * Gets transactionTime.
+     *
+     * @return null|int
+     */
+    public function getTransactionTime()
+    {
+        return $this->container['transactionTime'];
+    }
+
+    /**
+     * Sets transactionTime.
+     *
+     * @param null|int $transactionTime transactionTime
+     *
+     * @return self
+     */
+    public function setTransactionTime($transactionTime)
+    {
+        if (is_null($transactionTime)) {
+            throw new \InvalidArgumentException('non-nullable transactionTime cannot be null');
+        }
+        $this->container['transactionTime'] = $transactionTime;
+
+        return $this;
+    }
+
+    /**
      * Gets symbol.
      *
      * @return null|string
@@ -394,6 +710,60 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable symbol cannot be null');
         }
         $this->container['symbol'] = $symbol;
+
+        return $this;
+    }
+
+    /**
+     * Gets orders.
+     *
+     * @return null|DeleteOpenOrdersResponseInnerOrdersInner[]
+     */
+    public function getOrders()
+    {
+        return $this->container['orders'];
+    }
+
+    /**
+     * Sets orders.
+     *
+     * @param null|DeleteOpenOrdersResponseInnerOrdersInner[] $orders orders
+     *
+     * @return self
+     */
+    public function setOrders($orders)
+    {
+        if (is_null($orders)) {
+            throw new \InvalidArgumentException('non-nullable orders cannot be null');
+        }
+        $this->container['orders'] = $orders;
+
+        return $this;
+    }
+
+    /**
+     * Gets orderReports.
+     *
+     * @return null|DeleteOpenOrdersResponseInnerOrderReportsInner[]
+     */
+    public function getOrderReports()
+    {
+        return $this->container['orderReports'];
+    }
+
+    /**
+     * Sets orderReports.
+     *
+     * @param null|DeleteOpenOrdersResponseInnerOrderReportsInner[] $orderReports orderReports
+     *
+     * @return self
+     */
+    public function setOrderReports($orderReports)
+    {
+        if (is_null($orderReports)) {
+            throw new \InvalidArgumentException('non-nullable orderReports cannot be null');
+        }
+        $this->container['orderReports'] = $orderReports;
 
         return $this;
     }
@@ -448,33 +818,6 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable orderId cannot be null');
         }
         $this->container['orderId'] = $orderId;
-
-        return $this;
-    }
-
-    /**
-     * Gets orderListId.
-     *
-     * @return null|int
-     */
-    public function getOrderListId()
-    {
-        return $this->container['orderListId'];
-    }
-
-    /**
-     * Sets orderListId.
-     *
-     * @param null|int $orderListId orderListId
-     *
-     * @return self
-     */
-    public function setOrderListId($orderListId)
-    {
-        if (is_null($orderListId)) {
-            throw new \InvalidArgumentException('non-nullable orderListId cannot be null');
-        }
-        $this->container['orderListId'] = $orderListId;
 
         return $this;
     }
@@ -777,6 +1120,168 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
     }
 
     /**
+     * Gets stopPrice.
+     *
+     * @return null|string
+     */
+    public function getStopPrice()
+    {
+        return $this->container['stopPrice'];
+    }
+
+    /**
+     * Sets stopPrice.
+     *
+     * @param null|string $stopPrice appears for STOP_LOSS, TAKE_PROFIT, STOP_LOSS_LIMIT, and TAKE_PROFIT_LIMIT orders
+     *
+     * @return self
+     */
+    public function setStopPrice($stopPrice)
+    {
+        if (is_null($stopPrice)) {
+            throw new \InvalidArgumentException('non-nullable stopPrice cannot be null');
+        }
+        $this->container['stopPrice'] = $stopPrice;
+
+        return $this;
+    }
+
+    /**
+     * Gets trailingDelta.
+     *
+     * @return null|int
+     */
+    public function getTrailingDelta()
+    {
+        return $this->container['trailingDelta'];
+    }
+
+    /**
+     * Sets trailingDelta.
+     *
+     * @param null|int $trailingDelta delta price change required before order activation
+     *
+     * @return self
+     */
+    public function setTrailingDelta($trailingDelta)
+    {
+        if (is_null($trailingDelta)) {
+            throw new \InvalidArgumentException('non-nullable trailingDelta cannot be null');
+        }
+        $this->container['trailingDelta'] = $trailingDelta;
+
+        return $this;
+    }
+
+    /**
+     * Gets trailingTime.
+     *
+     * @return null|int
+     */
+    public function getTrailingTime()
+    {
+        return $this->container['trailingTime'];
+    }
+
+    /**
+     * Sets trailingTime.
+     *
+     * @param null|int $trailingTime time when the trailing order is now active and tracking price changes
+     *
+     * @return self
+     */
+    public function setTrailingTime($trailingTime)
+    {
+        if (is_null($trailingTime)) {
+            throw new \InvalidArgumentException('non-nullable trailingTime cannot be null');
+        }
+        $this->container['trailingTime'] = $trailingTime;
+
+        return $this;
+    }
+
+    /**
+     * Gets icebergQty.
+     *
+     * @return null|string
+     */
+    public function getIcebergQty()
+    {
+        return $this->container['icebergQty'];
+    }
+
+    /**
+     * Sets icebergQty.
+     *
+     * @param null|string $icebergQty appears only if the parameter icebergQty was sent in the request
+     *
+     * @return self
+     */
+    public function setIcebergQty($icebergQty)
+    {
+        if (is_null($icebergQty)) {
+            throw new \InvalidArgumentException('non-nullable icebergQty cannot be null');
+        }
+        $this->container['icebergQty'] = $icebergQty;
+
+        return $this;
+    }
+
+    /**
+     * Gets strategyId.
+     *
+     * @return null|int
+     */
+    public function getStrategyId()
+    {
+        return $this->container['strategyId'];
+    }
+
+    /**
+     * Sets strategyId.
+     *
+     * @param null|int $strategyId appears only if the strategyId parameter was provided upon order placement
+     *
+     * @return self
+     */
+    public function setStrategyId($strategyId)
+    {
+        if (is_null($strategyId)) {
+            throw new \InvalidArgumentException('non-nullable strategyId cannot be null');
+        }
+        $this->container['strategyId'] = $strategyId;
+
+        return $this;
+    }
+
+    /**
+     * Gets strategyType.
+     *
+     * @return null|int
+     */
+    public function getStrategyType()
+    {
+        return $this->container['strategyType'];
+    }
+
+    /**
+     * Sets strategyType.
+     *
+     * @param null|int $strategyType appears only if the strategyType parameter was provided upon order placement
+     *
+     * @return self
+     */
+    public function setStrategyType($strategyType)
+    {
+        if (is_null($strategyType)) {
+            throw new \InvalidArgumentException('non-nullable strategyType cannot be null');
+        }
+        $this->container['strategyType'] = $strategyType;
+
+        return $this;
+    }
+
+    /**
      * Gets selfTradePreventionMode.
      *
      * @return null|string
@@ -799,6 +1304,249 @@ class DeleteOpenOrdersResponseInner implements ModelInterface, \ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable selfTradePreventionMode cannot be null');
         }
         $this->container['selfTradePreventionMode'] = $selfTradePreventionMode;
+
+        return $this;
+    }
+
+    /**
+     * Gets preventedMatchId.
+     *
+     * @return null|int
+     */
+    public function getPreventedMatchId()
+    {
+        return $this->container['preventedMatchId'];
+    }
+
+    /**
+     * Sets preventedMatchId.
+     *
+     * @param null|int $preventedMatchId appears only if the order expired due to STP
+     *
+     * @return self
+     */
+    public function setPreventedMatchId($preventedMatchId)
+    {
+        if (is_null($preventedMatchId)) {
+            throw new \InvalidArgumentException('non-nullable preventedMatchId cannot be null');
+        }
+        $this->container['preventedMatchId'] = $preventedMatchId;
+
+        return $this;
+    }
+
+    /**
+     * Gets preventedQuantity.
+     *
+     * @return null|string
+     */
+    public function getPreventedQuantity()
+    {
+        return $this->container['preventedQuantity'];
+    }
+
+    /**
+     * Sets preventedQuantity.
+     *
+     * @param null|string $preventedQuantity order quantity that expired due to STP
+     *
+     * @return self
+     */
+    public function setPreventedQuantity($preventedQuantity)
+    {
+        if (is_null($preventedQuantity)) {
+            throw new \InvalidArgumentException('non-nullable preventedQuantity cannot be null');
+        }
+        $this->container['preventedQuantity'] = $preventedQuantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets usedSor.
+     *
+     * @return null|bool
+     */
+    public function getUsedSor()
+    {
+        return $this->container['usedSor'];
+    }
+
+    /**
+     * Sets usedSor.
+     *
+     * @param null|bool $usedSor field that determines whether order used SOR
+     *
+     * @return self
+     */
+    public function setUsedSor($usedSor)
+    {
+        if (is_null($usedSor)) {
+            throw new \InvalidArgumentException('non-nullable usedSor cannot be null');
+        }
+        $this->container['usedSor'] = $usedSor;
+
+        return $this;
+    }
+
+    /**
+     * Gets workingFloor.
+     *
+     * @return null|string
+     */
+    public function getWorkingFloor()
+    {
+        return $this->container['workingFloor'];
+    }
+
+    /**
+     * Sets workingFloor.
+     *
+     * @param null|string $workingFloor determines whether the order is being filled by the SOR or by the order book
+     *
+     * @return self
+     */
+    public function setWorkingFloor($workingFloor)
+    {
+        if (is_null($workingFloor)) {
+            throw new \InvalidArgumentException('non-nullable workingFloor cannot be null');
+        }
+        $this->container['workingFloor'] = $workingFloor;
+
+        return $this;
+    }
+
+    /**
+     * Gets pegPriceType.
+     *
+     * @return null|string
+     */
+    public function getPegPriceType()
+    {
+        return $this->container['pegPriceType'];
+    }
+
+    /**
+     * Sets pegPriceType.
+     *
+     * @param null|string $pegPriceType Price peg type. Only for pegged orders.
+     *
+     * @return self
+     */
+    public function setPegPriceType($pegPriceType)
+    {
+        if (is_null($pegPriceType)) {
+            throw new \InvalidArgumentException('non-nullable pegPriceType cannot be null');
+        }
+        $this->container['pegPriceType'] = $pegPriceType;
+
+        return $this;
+    }
+
+    /**
+     * Gets pegOffsetType.
+     *
+     * @return null|string
+     */
+    public function getPegOffsetType()
+    {
+        return $this->container['pegOffsetType'];
+    }
+
+    /**
+     * Sets pegOffsetType.
+     *
+     * @param null|string $pegOffsetType Price peg offset type. Only for pegged orders, if requested.
+     *
+     * @return self
+     */
+    public function setPegOffsetType($pegOffsetType)
+    {
+        if (is_null($pegOffsetType)) {
+            throw new \InvalidArgumentException('non-nullable pegOffsetType cannot be null');
+        }
+        $this->container['pegOffsetType'] = $pegOffsetType;
+
+        return $this;
+    }
+
+    /**
+     * Gets pegOffsetValue.
+     *
+     * @return null|int
+     */
+    public function getPegOffsetValue()
+    {
+        return $this->container['pegOffsetValue'];
+    }
+
+    /**
+     * Sets pegOffsetValue.
+     *
+     * @param null|int $pegOffsetValue Price peg offset value. Only for pegged orders, if requested.
+     *
+     * @return self
+     */
+    public function setPegOffsetValue($pegOffsetValue)
+    {
+        if (is_null($pegOffsetValue)) {
+            throw new \InvalidArgumentException('non-nullable pegOffsetValue cannot be null');
+        }
+        $this->container['pegOffsetValue'] = $pegOffsetValue;
+
+        return $this;
+    }
+
+    /**
+     * Gets peggedPrice.
+     *
+     * @return null|string
+     */
+    public function getPeggedPrice()
+    {
+        return $this->container['peggedPrice'];
+    }
+
+    /**
+     * Sets peggedPrice.
+     *
+     * @param null|string $peggedPrice Current price order is pegged at. Only for pegged orders, once determined.
+     *
+     * @return self
+     */
+    public function setPeggedPrice($peggedPrice)
+    {
+        if (is_null($peggedPrice)) {
+            throw new \InvalidArgumentException('non-nullable peggedPrice cannot be null');
+        }
+        $this->container['peggedPrice'] = $peggedPrice;
+
+        return $this;
+    }
+
+    /**
+     * Gets expiryReason.
+     *
+     * @return null|string
+     */
+    public function getExpiryReason()
+    {
+        return $this->container['expiryReason'];
+    }
+
+    /**
+     * Sets expiryReason.
+     *
+     * @param null|string $expiryReason Cause of the order's expiration. Appears when an order has expired.
+     *
+     * @return self
+     */
+    public function setExpiryReason($expiryReason)
+    {
+        if (is_null($expiryReason)) {
+            throw new \InvalidArgumentException('non-nullable expiryReason cannot be null');
+        }
+        $this->container['expiryReason'] = $expiryReason;
 
         return $this;
     }

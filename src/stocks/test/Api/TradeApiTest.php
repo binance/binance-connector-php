@@ -32,6 +32,7 @@ use Binance\Client\Stocks\Api\TradeApi;
 use Binance\Client\Stocks\Model\OrderType;
 use Binance\Client\Stocks\Model\Side;
 use Binance\Client\Stocks\Model\TimeInForce;
+use Binance\Client\Stocks\Model\TokenizedAssetSettleWalletType;
 use Binance\Client\Stocks\Model\TradingSession;
 use Binance\Client\Stocks\Model\WalletType;
 use Binance\Common\Configuration\ClientConfiguration;
@@ -236,13 +237,14 @@ class TradeApiTest extends TestCase
         $walletType = WalletType::CARD;
         $clientOrderId = 'web_2c9c92b74f1e4a7c8f3b9e1a2d3c4b5a';
         $tokenize = true;
+        $tokenizedAssetSettleWalletType = TokenizedAssetSettleWalletType::MAIN;
         $recvWindow = 5000;
-        $response = $this->getApiMock($request)->placeEquityOrder($symbol, $side, $orderType, $quoteAsset, $price, $quantity, $notional, $timeInForce, $tradingSession, $walletType, $clientOrderId, $tokenize, $recvWindow);
+        $response = $this->getApiMock($request)->placeEquityOrder($symbol, $side, $orderType, $quoteAsset, $price, $quantity, $notional, $timeInForce, $tradingSession, $walletType, $clientOrderId, $tokenize, $tokenizedAssetSettleWalletType, $recvWindow);
 
         parse_str($request->getUri(), $queryMap);
 
         self::assertEquals(200, $response->getStatusCode());
         self::assertEquals('/sapi/v1/equity/order/place', $request->getUri()->getPath());
-        self::assertEquals('0e5766dacde7a6822efc3fb17ed74d11ed96b4d15b3a53fb44a641ff0f17a478', $queryMap['signature']);
+        self::assertEquals('53e66c4ea576e770797984d6faa865c7070a1bc582ad0000a467dc8d3b06f857', $queryMap['signature']);
     }
 }
